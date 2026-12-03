@@ -1,6 +1,5 @@
 # Colorado River Basin Hydrologic & Infrastructure Platform
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![Academic Project](https://img.shields.io/badge/Course-DAT1001-0284c7.svg)](https://coloradomtn.edu/)
 [![Zero-Framework](https://img.shields.io/badge/Frontend-Vanilla_JS_%2B_MapLibre-0f172a.svg)](#architecture--frontend-tech-stack)
 [![Colorblind Safe](https://img.shields.io/badge/Palette-ColorBrewer_%26_Okabe--Ito-009E73.svg)](SYSTEM_GUIDE.md#1-executive-summary--design-philosophy)
@@ -126,5 +125,5 @@ All hydrologic accounting, live USGS API queries, SQLite analytics, tributary fl
 
 ---
 
-## License & Academic Attribution
-Released under the [MIT License](LICENSE). Built for academic evaluation in DAT1001 (Colorado Mountain College).
+## Academic Attribution
+Built for academic evaluation in DAT1001 (Colorado Mountain College).

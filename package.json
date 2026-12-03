@@ -10,5 +10,5 @@
     "update:portal": "./.venv/bin/python3 src/fetch_historical_portal_data.py || python3 src/fetch_historical_portal_data.py"
   },
   "author": "Colorado Mountain College DAT1001",
-  "license": "MIT"
+  "private": true
 }
