@@ -1,0 +1,63 @@
+name: CI Test Suite & Weekly Link Audit
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  schedule:
+    # Weekly live external link audit (Mondays at 13:00 UTC / 06:00 MST)
+    - cron: '0 13 * * 1'
+  workflow_dispatch:
+
+jobs:
+  test-suite:
+    name: Data, Policy & Headless Browser Smoke Tests
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Set up Node 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: JS Syntax Check
+        run: |
+          for f in web/*.js; do
+            node --check "$f"
+          done
+
+      - name: Data & Provenance Parity Test
+        run: python3 scripts/data_smoke_test.py
+
+      - name: Offline Link Policy Gate
+        run: python3 scripts/audit_links.py --offline
+
+      - name: Headless Chrome Layout & Runtime Smoke Test (9 Pages x 2 Viewports)
+        run: node scripts/smoke_test.js
+
+  weekly-link-audit:
+    name: Live External Government Link Audit
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Audit All User-Facing External URLs
+        run: python3 scripts/audit_links.py

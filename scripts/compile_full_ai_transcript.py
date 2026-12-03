@@ -40,6 +40,7 @@ CO_SESSIONS = [
     'c53e1b6e-465a-4b9c-b8c2-a6d26afeb390',
     '3dae7038-a3a4-40ce-93c4-d2794b6a2760',
     '1e3faf53-51a7-4310-a9d4-1073625ba885',
+    '467b3a1d-e422-4f38-adfa-b8486816d44f',
 ]
 
 SESSION_BASE_TITLES = {
@@ -56,6 +57,7 @@ SESSION_BASE_TITLES = {
     'c53e1b6e-465a-4b9c-b8c2-a6d26afeb390': 'Session 11: USBR Natural Flow, Daily RBI, Tributary Hydrology & Link Audit',
     '3dae7038-a3a4-40ce-93c4-d2794b6a2760': 'Session 12: SQLite Single Source of Truth, Raw Archive & 2005–2024 Water Budget',
     '1e3faf53-51a7-4310-a9d4-1073625ba885': 'Session 13: Final Submission Cleanup, Baseline Reconciliation & Notebook Rewrite',
+    '467b3a1d-e422-4f38-adfa-b8486816d44f': 'Session 14: Presentation Prep, Sidebar Polish & 3D Terrain Fixes',
 }
 
 def extract_gemini_web_pdf_turns(pdf_path, dest_rel_src):
@@ -1557,6 +1559,23 @@ def main():
 </header>
 
 <main class="audit-container">
+    <details style="background:#faf8f4; border:1px solid #cfc8ba; border-radius:3px; padding:12px 16px; margin-bottom:16px; font-size:13px; color:#1e293b;">
+        <summary style="cursor:pointer; font-weight:800; color:#0f172a; font-size:14px; letter-spacing:-0.01em;">
+            Outline of Findings Regarding AI Use (Methodology, Failure Modes &amp; Verification)
+        </summary>
+        <div style="margin-top:12px; padding-top:12px; border-top:1px solid #e2dcd0; line-height:1.55;">
+            <p style="margin:0 0 10px 0;">
+                <strong>Scale &amp; Audit Approach:</strong> This project spans {total_turns} dialogues across {len(CO_SESSIONS)} sessions. Rather than annotating every individual turn by hand, each follow-up prompt in the ledger below serves as the real-time critique and correction of the prior output. The recurring patterns are summarized here:
+            </p>
+            <ul style="margin:0 0 10px 18px; padding:0;">
+                <li style="margin-bottom:6px;"><strong>Invented / Hardcoded Numbers &rarr; Grounded Single Source of Truth:</strong> Early AI outputs occasionally filled gaps with placeholder values in JavaScript. <em>Correction:</em> Enforced immutable raw archives (<code style="background:#ebe4d6; padding:1px 4px; border-radius:2px;">data/raw/</code>) and a deterministic SQLite database (<code style="background:#ebe4d6; padding:1px 4px; border-radius:2px;">data/colorado_river_basin.db</code>) with zero synthetic fallbacks.</li>
+                <li style="margin-bottom:6px;"><strong>Unit &amp; Time-Scope Mixing &rarr; Strict Dimensional Rules:</strong> AI frequently mixed instantaneous flow rates (<code style="background:#ebe4d6; padding:1px 4px; border-radius:2px;">cfs</code>) with annualized volumes (<code style="background:#ebe4d6; padding:1px 4px; border-radius:2px;">MAF/yr</code>). <em>Correction:</em> Codified strict dimensional and confluence mass-balance rules in <code style="background:#ebe4d6; padding:1px 4px; border-radius:2px;">GEMINI.md</code>.</li>
+                <li style="margin-bottom:6px;"><strong>River Topology, Blind ML &amp; Browser Usability &rarr; Deterministic Audits:</strong> AI-generated segments sometimes spanned across dams, unsupervised K-Means mixed steady dam releases with snowmelt rivers at 70+ gages, and raw API URLs failed in browsers. <em>Correction:</em> Replaced K-Means with physical dam-tailwater tagging + fixed RBI thresholds, and added automated topology, provenance, and link audits (<code style="background:#ebe4d6; padding:1px 4px; border-radius:2px;">audit_river_network.py</code>, <code style="background:#ebe4d6; padding:1px 4px; border-radius:2px;">audit_claims_register.py</code>, <code style="background:#ebe4d6; padding:1px 4px; border-radius:2px;">audit_links.py</code>).</li>
+                <li style="margin-bottom:6px;"><strong>Human-in-the-Loop Verification &amp; Model Selection:</strong> Redesigning every UI panel forced manual inspection of every button, chart, and number; stronger reasoning models reduced repetitive math/layout errors compared to lighter models, though none eliminated the need for manual and automated verification.</li>
+                <li><strong>Data Privacy &amp; Ethics:</strong> Public USGS/USBR data carries no privacy risk here, but this AI workflow would not be appropriate for private, proprietary, or regulated data (e.g., PII/health records) on plans without training opt-out.</li>
+            </ul>
+        </div>
+    </details>
     <div class="controls-sticky">
         <div class="search-box-wrap">
             <input type="text" id="searchInput" class="search-input" placeholder="Search prompts, code, error messages, or USGS stations..." oninput="filterDialogues()">

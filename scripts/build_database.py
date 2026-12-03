@@ -886,7 +886,7 @@ def populate_water_budget(cur: sqlite3.Cursor) -> None:
          "usgs_water_budget_gages_dv", f"5 Lower Mainstem Tributary Gages, CY {win}"),
         ("Net Reservoir Storage Drawdown", "Net Reservoir Storage Drawdown", 0, "deficit", "lower",
          net_drawdown_maf, f"Measured 5-reservoir change ({start_eoy} to {end_eoy}, 29.76 MAF total): Mead {ds_by_res['lake_mead']:+.2f}, Powell {ds_by_res['lake_powell']:+.2f}, FG/Navajo/BM {ds_by_res['flaming_gorge']+ds_by_res['navajo_reservoir']+ds_by_res['blue_mesa']:+.2f} MAF/yr.", None,
-         "lake_mead", "USBR HydroData Storage (17.csv)", "https://www.usbr.gov/uc/water/hydrodata/reservoir_data/921/csv/17.csv",
+         "lake_mead", "USBR HydroData Storage (17.csv)", "https://www.usbr.gov/uc/water/hydrodata/reservoir_data/921/dashboard.html",
          "usbr_921_mead_stor", f"921/919/917/920/913 17.csv, {start_eoy} to {end_eoy}"),
         ("Ungaged Side Inflows & Residual", "Ungaged Side Inflows & Residual", 0, "inflow", "lower",
          residual_maf, f"Closure residual ({abs(residual_maf)/total_depletions_maf*100:.1f}%): ungaged Grand Canyon springs, side washes, LV Wash runoff & WY/CY boundary offset.", None,

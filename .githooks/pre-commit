@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+ROOT_DIR="$(git rev-parse --show-toplevel)"
+cd "$ROOT_DIR"
+
+PYTHON_BIN="python3"
+if [[ -x ".venv/bin/python3" ]]; then
+  PYTHON_BIN=".venv/bin/python3"
+fi
+
+# 1. Auto-refresh AI prompt & dialogue archive if local Antigravity brain logs exist
+if [[ -d "${HOME}/.gemini/antigravity/brain" && -f "scripts/compile_full_ai_transcript.py" ]]; then
+  echo "[pre-commit] Refreshing AI prompt archive..."
+  "$PYTHON_BIN" scripts/compile_full_ai_transcript.py >/dev/null
+  if ! git diff --quiet -- web/ai_complete_prompt_archive.html 2>/dev/null; then
+    git add web/ai_complete_prompt_archive.html
+    echo "[pre-commit] Auto-staged updated web/ai_complete_prompt_archive.html"
+  fi
+fi
+
+# 2. Fast JS syntax check across all frontend scripts
+echo "[pre-commit] Checking JS syntax..."
+for f in web/*.js; do
+  node --check "$f"
+done
+
+# 3. Fast offline link policy check (blocks rate-limited CDWR API & raw USBR CSV links)
+echo "[pre-commit] Checking link policies (offline)..."
+"$PYTHON_BIN" scripts/audit_links.py --offline

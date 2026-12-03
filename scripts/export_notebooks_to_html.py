@@ -456,7 +456,7 @@ def render_notebook(ipynb_path, output_html_path):
     <main class="lg:col-span-3 bg-white p-5 md:p-8 rounded-[2px] border border-[#cfc8ba] min-w-0">
       <div class="mb-4 pb-2.5 border-b border-[#dfd9cc] flex flex-wrap items-center justify-between gap-2 text-[11px] font-mono text-stone-500">
         <span>notebooks/{filename}</span>
-        <span>Executed Python 3.11 • SQLite + Matplotlib / Seaborn</span>
+        <span>Executed Python 3.11 • SQLite + Matplotlib</span>
       </div>
 
       <!-- Notebook Rendered Content -->
