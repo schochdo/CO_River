@@ -10,6 +10,7 @@
 const { spawn } = require('child_process');
 const http = require('http');
 const fs = require('fs');
+const os = require('os');
 const path = require('path');
 
 function resolveChromePath() {
@@ -109,10 +110,13 @@ async function main() {
   }).listen(0);
 
   const port = srv.address().port;
+  const userDataDir = fs.mkdtempSync(path.join(os.tmpdir(), 'co-river-smoke-'));
   const chrome = spawn(CHROME, [
     '--headless=new',
     '--disable-gpu',
     '--no-sandbox',
+    '--disable-dev-shm-usage',
+    `--user-data-dir=${userDataDir}`,
     `--remote-debugging-port=${DEBUG_PORT}`,
     '--window-size=1360,860',
     'about:blank'
@@ -120,7 +124,7 @@ async function main() {
 
   try {
     let target;
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 50; i++) {
       await sleep(200);
       try {
         const list = await fetchJson(`http://127.0.0.1:${DEBUG_PORT}/json`);
@@ -191,6 +195,7 @@ async function main() {
   } finally {
     chrome.kill();
     srv.close();
+    try { fs.rmSync(userDataDir, { recursive: true, force: true }); } catch {}
   }
 
   if (failures.length) {
