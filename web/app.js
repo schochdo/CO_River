@@ -5259,35 +5259,120 @@ function renderMetrics(metrics) {
     });
   });
 
-  // Visually nudge any gage point that sits directly on a dam wall (~<1.2 km)
-  // so it doesn't collide with the dam icon while keeping underlying station data intact.
+  // Verified open-water coordinates inside each reservoir polygon (well clear of concrete dam walls)
+  const RESERVOIR_POOL_COORDS = {
+    lake_mead: [-114.39229, 36.2809],
+    lake_powell: [-110.70466, 37.4225],
+    flaming_gorge: [-109.54026, 41.18343],
+    lake_mohave: [-114.66197, 35.54308],
+    navajo_reservoir: [-107.45626, 36.92654],
+    blue_mesa: [-107.31661, 38.45873],
+    lake_havasu: [-114.37924, 34.50664],
+    lake_granby: [-105.85482, 40.1544],
+    dillon_reservoir: [-106.05599, 39.6],
+    green_mountain: [-106.26386, 39.86254],
+    homestake_reservoir: [-106.46748, 39.35742]
+  };
+
+  // Snap streamflow gages onto their actual river LineString (and walk downstream along the
+  // river channel if within ~0.9 km of a dam face) so dots never sit on a hillside or dam wall.
   const damList = (typeof cachedGeography !== 'undefined' && cachedGeography?.dams) ? cachedGeography.dams : [];
-  if (damList.length > 0) {
-    const MIN_SEP_DEG = 0.014; // ~1.5 km visual clearance off dam face
-    allStationFeatures.forEach(feat => {
-      if (feat.properties?.station_type === 'reservoir') return;
-      const coords = feat.geometry?.coordinates;
-      if (!coords || coords.length < 2) return;
-      let [lon, lat] = coords;
-      for (const dam of damList) {
-        if (dam.lon == null || dam.lat == null) continue;
-        const dx = lon - dam.lon;
-        const dy = lat - dam.lat;
-        const dist = Math.hypot(dx, dy);
-        if (dist < MIN_SEP_DEG) {
-          if (dist < 1e-6) {
-            lat = dam.lat - MIN_SEP_DEG;
-          } else {
-            const scale = MIN_SEP_DEG / dist;
-            lon = dam.lon + dx * scale;
-            lat = dam.lat + dy * scale;
-          }
-          feat.geometry.coordinates = [lon, lat];
-          break;
+  const riverFeats = (typeof cachedRiverNetwork !== 'undefined' && cachedRiverNetwork?.features)
+    ? cachedRiverNetwork.features.filter(rf => rf.properties?.reach_type !== 'submerged_path' && rf.geometry?.type === 'LineString' && rf.geometry.coordinates.length >= 2)
+    : [];
+
+  const MIN_DAM_CLEARANCE_DEG = 0.0085; // ~0.95 km along-river clearance off dam face
+
+  allStationFeatures.forEach(feat => {
+    const stType = feat.properties?.station_type;
+    const stId = feat.properties?.id;
+
+    // 1. Place reservoir station dots cleanly inside open reservoir water
+    if (stType === 'reservoir' && stId && RESERVOIR_POOL_COORDS[stId]) {
+      const [rlon, rlat] = RESERVOIR_POOL_COORDS[stId];
+      feat.geometry.coordinates = [rlon, rlat];
+      if (stationMarkers[stId]) {
+        stationMarkers[stId].lon = rlon;
+        stationMarkers[stId].lat = rlat;
+        if (stationMarkers[stId].marker) stationMarkers[stId].marker.setLngLat([rlon, rlat]);
+      }
+      return;
+    }
+
+    // 2. Snap streamflow gages onto the nearest river polyline and keep clear of dam faces along-channel
+    if (stType !== 'streamflow' || riverFeats.length === 0) return;
+    const coords = feat.geometry?.coordinates;
+    if (!coords || coords.length < 2) return;
+    const [origLon, origLat] = coords;
+
+    // Prefer a reach explicitly tagged with this gage; otherwise nearest reach
+    const candidateReaches = riverFeats.filter(rf => String(rf.properties?.gauge_id) === String(stId));
+    const searchSet = candidateReaches.length > 0 ? candidateReaches : riverFeats;
+
+    let bestDist = Infinity;
+    let bestLine = null;
+    let bestSegIdx = 0;
+    let bestPt = [origLon, origLat];
+    const cosLat = Math.cos(origLat * Math.PI / 180);
+
+    for (const rf of searchSet) {
+      const line = rf.geometry.coordinates;
+      for (let i = 0; i < line.length - 1; i++) {
+        const [ax, ay] = line[i];
+        const [bx, by] = line[i + 1];
+        const dx = (bx - ax) * cosLat;
+        const dy = by - ay;
+        const l2 = dx * dx + dy * dy;
+        const t = l2 < 1e-18 ? 0 : Math.max(0, Math.min(1, ((origLon - ax) * cosLat * dx + (origLat - ay) * dy) / l2));
+        const px = ax + t * (bx - ax);
+        const py = ay + t * (by - ay);
+        const d = Math.hypot((px - origLon) * cosLat, py - origLat);
+        if (d < bestDist) {
+          bestDist = d;
+          bestLine = line;
+          bestSegIdx = i;
+          bestPt = [px, py];
         }
       }
-    });
-  }
+    }
+
+    if (bestLine && bestDist < 0.05) {
+      let [lon, lat] = bestPt;
+      // Check if this on-river point is too close to any dam wall; if so, walk downstream along bestLine
+      const nearDam = damList.find(d => d.lon != null && d.lat != null && Math.hypot((lon - d.lon) * cosLat, lat - d.lat) < MIN_DAM_CLEARANCE_DEG);
+      if (nearDam) {
+        let cur = [lon, lat];
+        for (let i = bestSegIdx + 1; i < bestLine.length; i++) {
+          const nxt = bestLine[i];
+          const segDist = Math.hypot((nxt[0] - cur[0]) * cosLat, nxt[1] - cur[1]);
+          const nxtDamDist = Math.hypot((nxt[0] - nearDam.lon) * cosLat, nxt[1] - nearDam.lat);
+          if (nxtDamDist >= MIN_DAM_CLEARANCE_DEG && segDist > 1e-9) {
+            // Binary search exact clearance point along segment cur -> nxt
+            let lo = 0, hi = 1;
+            for (let k = 0; k < 10; k++) {
+              const mid = 0.5 * (lo + hi);
+              const mx = cur[0] + mid * (nxt[0] - cur[0]);
+              const my = cur[1] + mid * (nxt[1] - cur[1]);
+              if (Math.hypot((mx - nearDam.lon) * cosLat, my - nearDam.lat) < MIN_DAM_CLEARANCE_DEG) lo = mid;
+              else hi = mid;
+            }
+            lon = cur[0] + hi * (nxt[0] - cur[0]);
+            lat = cur[1] + hi * (nxt[1] - cur[1]);
+            break;
+          }
+          cur = nxt;
+          lon = cur[0];
+          lat = cur[1];
+        }
+      }
+      feat.geometry.coordinates = [lon, lat];
+      if (stationMarkers[stId]) {
+        stationMarkers[stId].lon = lon;
+        stationMarkers[stId].lat = lat;
+        if (stationMarkers[stId].marker) stationMarkers[stId].marker.setLngLat([lon, lat]);
+      }
+    }
+  });
 
   const gaugesGeoJSON = {
     type: 'FeatureCollection',
