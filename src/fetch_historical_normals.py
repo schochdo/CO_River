@@ -79,13 +79,18 @@ GAUGE_SITES = [
     "09415000",  # Virgin River at Littlefield
     "09419000",  # Muddy River near Glendale, NV
     "09426000",  # Bill Williams River below Alamo Dam
+    "09466500",  # Gila River at Calva (San Carlos Inflow)
+    "09469500",  # Gila River below Coolidge Dam
     "09471000",  # San Pedro River at Charleston
     "09474000",  # Gila River at Kelvin
     "09498500",  # Salt River near Roosevelt
     "09502000",  # Salt River below Stewart Mtn Dam
+    "09512165",  # Salt River at Priest Drive (Phoenix)
     "09506000",  # Verde River near Camp Verde
     "09510000",  # Verde River below Bartlett Dam
     "09511300",  # Verde River near Scottsdale
+    "09514100",  # Gila River at Estrella Parkway (Goodyear)
+    "09519800",  # Gila River below Painted Rock Dam
     "09520500",  # Gila River near Dome
     "09080400",  # Fryingpan River near Ruedi, CO
     "09188500",  # Green River at Warren Bridge near Daniel, WY

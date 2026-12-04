@@ -798,12 +798,21 @@ function initMap() {
   if (map) {
     map.addControl(new maplibregl.NavigationControl({ visualizePitch: true }), 'top-left');
 
-    // Shared hover tooltip popup (Non-blocking transparent to pointer events)
+    // Shared hover tooltip popup (Non-blocking transparent to pointer events, offset clear of river lines)
     tooltipPopup = new maplibregl.Popup({
       closeButton: false,
       closeOnClick: false,
       className: 'map-hover-tooltip',
-      offset: 14
+      offset: {
+        top: [0, 28],
+        bottom: [0, -28],
+        left: [28, 0],
+        right: [-28, 0],
+        'top-left': [24, 24],
+        'top-right': [-24, 24],
+        'bottom-left': [24, -24],
+        'bottom-right': [-24, -24]
+      }
     });
 
     const canvas = map.getCanvas ? map.getCanvas() : null;
@@ -1249,7 +1258,7 @@ async function fetchLiveUSGS() {
 
   try {
     // Exclude discontinued / dead stations: 09423000 (Davis Dam), 09427520 (Parker Dam), 09421500 (Hoover Dam), 09400000 (Winslow), 09307000 (Ouray dup)
-    const siteList = "09034250,09058000,09070500,09085100,09095500,09163500,09180500,09380000,09402500,09404200,09429100,09429500,09211200,09217000,09234500,09261000,09315000,09260050,09306500,09302000,09128000,09152500,09180000,09355500,09364500,09365000,09368000,09379500,09085000,09070000,09057500,09382000,09402000,09415000,09426000,09474000,09520500,09498500,09511300,09527700,09379900,09422500,09427500,09010500,09046600,09050700,09080400,09114500,09166500,09169500,09188500,09209400,09251000,09272400,09502000,09506000,09510000,09342500,09037500,09041400,09033300,09149500,09260000,09304500,09314500,09328500,09333500,09337500,09384000,09403850,09404115,09406000,09419000,09471000".split(",");
+    const siteList = "09034250,09058000,09070500,09085100,09095500,09163500,09180500,09380000,09402500,09404200,09429100,09429500,09211200,09217000,09234500,09261000,09315000,09260050,09306500,09302000,09128000,09152500,09180000,09355500,09364500,09365000,09368000,09379500,09085000,09070000,09057500,09382000,09402000,09415000,09426000,09466500,09469500,09474000,09512165,09514100,09519800,09520500,09498500,09511300,09527700,09379900,09422500,09427500,09010500,09046600,09050700,09080400,09114500,09166500,09169500,09188500,09209400,09251000,09272400,09502000,09506000,09510000,09342500,09037500,09041400,09033300,09149500,09260000,09304500,09314500,09328500,09333500,09337500,09384000,09403850,09404115,09406000,09419000,09471000".split(",");
     const chunks = [];
     for (let i = 0; i < siteList.length; i += 25) {
       chunks.push(siteList.slice(i, i + 25).join(","));
@@ -1330,10 +1339,15 @@ async function fetchLiveUSGS() {
       "09419000": "Muddy River near Glendale, NV",
       "09426000": "Bill Williams River below Alamo Dam, AZ",
       "09471000": "San Pedro River at Charleston, AZ",
+      "09466500": "Gila River at Calva, AZ (San Carlos Inflow)",
+      "09469500": "Gila River below Coolidge Dam, AZ",
       "09474000": "Gila River at Kelvin, AZ",
+      "09514100": "Gila River at Estrella Parkway near Goodyear, AZ",
+      "09519800": "Gila River below Painted Rock Dam, AZ",
       "09520500": "Gila River near Dome, AZ",
       "09498500": "Salt River near Roosevelt, AZ",
       "09502000": "Salt River below Stewart Mountain Dam, AZ",
+      "09512165": "Salt River at Priest Drive near Phoenix, AZ",
       "09506000": "Verde River near Camp Verde, AZ",
       "09510000": "Verde River below Bartlett Dam, AZ",
       "09511300": "Verde River near Scottsdale, AZ",
@@ -1736,19 +1750,24 @@ function applyLiveHydrology(riverNetwork, metrics) {
           downstream_gage: "Dotsero"
         };
       }
-    } else if (r === "glenwood_cameo" || r === "cameo_grand_junction" || r === "colorado_glenwood_springs") {
-      const res = resolveStation(cameo);
+    } else if (r === "glenwood_cameo" || r === "colorado_glenwood_springs") {
+      const res = resolveStation(byId["09085100"] || cameo);
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
-      gaugeInfo = "USGS #09095500 near Cameo, CO (Grand Valley above Gunnison Confluence)";
-      gaugeId = "09095500";
+      gaugeInfo = "USGS #09085100 Colorado River below Glenwood Springs, CO";
+      gaugeId = "09085100";
       if (flow != null && dotsero && dotsero.flow_cfs != null && roaringFork && roaringFork.flow_cfs != null) {
         confluenceInfo = {
           confluence_name: "Roaring Fork Confluence at Glenwood Springs",
           mainstem_upstream: { name: "Glenwood Canyon (Dotsero)", cfs: dotsero.flow_cfs },
           tributary: { name: "Roaring Fork River", cfs: roaringFork.flow_cfs },
-          downstream_gage: "Cameo"
+          downstream_gage: "Below Glenwood Springs"
         };
       }
+    } else if (r === "cameo_grand_junction") {
+      const res = resolveStation(cameo);
+      flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
+      gaugeInfo = "USGS #09095500 near Cameo, CO (Grand Valley above Gunnison Confluence)";
+      gaugeId = "09095500";
     } else if (r === "colorado_stateline_cisco") {
       const res = resolveStation(stateLine);
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
@@ -2021,6 +2040,14 @@ function applyLiveHydrology(riverNetwork, metrics) {
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
       gaugeInfo = "USGS #09260050 Yampa River at Deerlodge Park, CO";
       gaugeId = "09260050";
+      if (flow != null && yampaMaybell && yampaMaybell.flow_cfs != null && littleSnakeGage && littleSnakeGage.flow_cfs != null) {
+        confluenceInfo = {
+          confluence_name: "Little Snake River Confluence (Dinosaur NM)",
+          mainstem_upstream: { name: "Upper Yampa (near Maybell)", cfs: yampaMaybell.flow_cfs },
+          tributary: { name: "Little Snake River (near Lily)", cfs: littleSnakeGage.flow_cfs },
+          downstream_gage: "Deerlodge Park"
+        };
+      }
     } else if (r === "white_river") {
       const res = resolveStation(white);
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
@@ -2194,31 +2221,98 @@ function applyLiveHydrology(riverNetwork, metrics) {
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
       gaugeInfo = "USGS #09498500 near Roosevelt, AZ (Roosevelt Lake Inflow)";
       gaugeId = "09498500";
-    } else if (r === "salt_cascade" || r === "salt_river") {
+    } else if (r === "salt_cascade" || r === "salt_stewart_verde") {
       const res = resolveStation(saltStewart);
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
       gaugeInfo = "USGS #09502000 below Stewart Mountain Dam, AZ";
       gaugeId = "09502000";
+    } else if (r === "salt_verde_granitereef") {
+      const res = resolveStation(saltStewart);
+      const verdeScottsdale = byId["09511300"];
+      flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
+      gaugeInfo = "Salt River below Stewart Mtn Dam (#09502000) + Verde River (#09511300)";
+      gaugeId = "09502000";
+      if (saltStewart && saltStewart.flow_cfs != null && verdeScottsdale && verdeScottsdale.flow_cfs != null) {
+        confluenceInfo = {
+          confluence_name: "Verde River & Salt River Confluence (Above Granite Reef)",
+          mainstem_upstream: { name: "Salt River (Stewart Mtn Dam)", cfs: saltStewart.flow_cfs },
+          tributary: { name: "Verde River (near Scottsdale)", cfs: verdeScottsdale.flow_cfs },
+          downstream_gage: "Granite Reef Diversion Dam"
+        };
+      }
+    } else if (r === "salt_river") {
+      const saltPhoenix = byId["09512165"];
+      const verdeScottsdale = byId["09511300"];
+      const res = resolveStation(saltPhoenix || saltStewart);
+      flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
+      gaugeInfo = "USGS #09512165 Salt River at Priest Drive near Phoenix, AZ";
+      gaugeId = "09512165";
+      if (saltStewart && saltStewart.flow_cfs != null && verdeScottsdale && verdeScottsdale.flow_cfs != null) {
+        confluenceInfo = {
+          confluence_name: "Granite Reef Diversion Dam & Salt/Verde Confluence",
+          mainstem_upstream: { name: "Salt River (Stewart Mtn Dam)", cfs: saltStewart.flow_cfs },
+          tributary: { name: "Verde River (near Scottsdale)", cfs: verdeScottsdale.flow_cfs },
+          downstream_gage: "Priest Drive, Phoenix (Post-Granite Reef SRP Diversions)"
+        };
+      }
     } else if (r === "verde_headwaters") {
       const res = resolveStation(verdeCamp);
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
       gaugeInfo = "USGS #09506000 near Camp Verde, AZ";
       gaugeId = "09506000";
-    } else if (r === "verde_river") {
+    } else if (r === "verde_bartlett_tailwater") {
       const res = resolveStation(verdeBartlett);
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
       gaugeInfo = "USGS #09510000 below Bartlett Dam, AZ";
       gaugeId = "09510000";
+    } else if (r === "verde_river") {
+      const res = resolveStation(byId["09511300"] || verdeBartlett);
+      flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
+      gaugeInfo = "USGS #09511300 Verde River near Scottsdale, AZ";
+      gaugeId = "09511300";
+    } else if (r === "gila_salt_paintedrock") {
+      const gilaGoodyear = byId["09514100"];
+      const saltPhoenix = byId["09512165"];
+      const res = resolveStation(gilaGoodyear || gilaDome);
+      flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
+      gaugeInfo = "USGS #09514100 Gila River at Estrella Parkway near Goodyear, AZ";
+      gaugeId = "09514100";
+      if (gilaKelvin && gilaKelvin.flow_cfs != null && saltPhoenix && saltPhoenix.flow_cfs != null) {
+        confluenceInfo = {
+          confluence_name: "Salt & Gila River Confluence (Avondale / Goodyear)",
+          mainstem_upstream: { name: "Gila River (at Kelvin)", cfs: gilaKelvin.flow_cfs },
+          tributary: { name: "Salt River (Priest Dr, Phoenix)", cfs: saltPhoenix.flow_cfs },
+          downstream_gage: "Estrella Pkwy, Goodyear (Post-Ashurst-Hayden & Canal Losses)"
+        };
+      }
     } else if (r === "gila_lower") {
       const res = resolveStation(gilaDome);
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
       gaugeInfo = "USGS #09520500 near Dome, AZ";
       gaugeId = "09520500";
+    } else if (r === "lower_basin_above_morelos") {
+      const res = resolveStation(imperialTailrace);
+      flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
+      gaugeInfo = "USGS #09429500 below Imperial Dam, AZ-CA";
+      gaugeId = "09429500";
+      if (imperialTailrace && imperialTailrace.flow_cfs != null && gilaDome && gilaDome.flow_cfs != null) {
+        confluenceInfo = {
+          confluence_name: "Gila River Confluence (Yuma / Above Morelos Dam)",
+          mainstem_upstream: { name: "Colorado River (below Imperial Dam)", cfs: imperialTailrace.flow_cfs },
+          tributary: { name: "Gila River (near Dome)", cfs: gilaDome.flow_cfs },
+          downstream_gage: "Colorado River above Morelos Dam"
+        };
+      }
     } else if (r === "gila_river" || r === "gila_upper") {
       const res = resolveStation(gilaKelvin);
       flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
       gaugeInfo = "USGS #09474000 at Kelvin, AZ";
       gaugeId = "09474000";
+    } else if (gaugeId && byId[gaugeId]) {
+      const st = byId[gaugeId];
+      const res = resolveStation(st);
+      flow = res.flow_cfs; status = res.status; timestamp = res.timestamp; sourceLabel = res.source_label;
+      gaugeInfo = `USGS #${gaugeId} ${st.name || ""}`.trim();
     }
 
     f.properties.gauge_id = gaugeId;
@@ -2568,7 +2662,7 @@ async function loadData(forceLive = false) {
 }
 
 function formatTimestamp(isoString) {
-  if (!isoString) return "Today";
+  if (!isoString) return "Timestamp unavailable";
   try {
     // If it's a date-only string like "2026-09-30", parse with local midday to prevent UTC day-rollback
     if (/^\d{4}-\d{2}-\d{2}$/.test(isoString)) {
@@ -2579,7 +2673,7 @@ function formatTimestamp(isoString) {
       }) + " (Daily Close)";
     }
     const d = new Date(isoString);
-    if (isNaN(d.getTime())) return "Today";
+    if (isNaN(d.getTime())) return "Timestamp unavailable";
     
     const now = new Date();
     const isDifferentYear = d.getFullYear() !== now.getFullYear();
@@ -3442,7 +3536,7 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
             <div style="font-size:9.5px; font-weight:700; color:#0369a1; text-transform:uppercase; letter-spacing:0.04em;">${kicker}</div>
             <strong style="font-size:13px; color:#0f172a; display:block; margin-top:1px;">${p.name}</strong>
             <div style="font-size:15px; font-weight:800; color:#0284c7; font-variant-numeric:tabular-nums; margin:3px 0;">
-              ${Number(p.flow_cfs).toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#64748b;">cfs</span> ${healthText}
+              ${(p.flow_cfs != null && Number.isFinite(Number(p.flow_cfs))) ? `${Number(p.flow_cfs).toLocaleString()} <span style="font-size:10.5px; font-weight:600; color:#64748b;">cfs</span>` : `<span style="font-size:12px; font-weight:600; color:#94a3b8;">Offline / N/A</span>`} ${healthText}
             </div>
             <div style="font-size:10.5px; color:#64748b;">${stationLabel}</div>
             ${waveTransitHoverHtml}
@@ -3551,6 +3645,7 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
       { id: 'conf_havasu_colorado', name: 'Havasu Creek Confluence', trib: 'Havasu Creek', main: 'Colorado River', reach_id: 'havasu_creek', location: 'Grand Canyon, AZ', coord: [-112.7636888, 36.3081288] },
       { id: 'conf_billwilliams_colorado', name: 'Bill Williams River Confluence', trib: 'Bill Williams River', main: 'Colorado River', reach_id: 'bill_williams_river', location: 'Lake Havasu, AZ', coord: [-114.1366, 34.3047] },
       { id: 'conf_yampa_green', name: 'Yampa River & Green River Confluence', trib: 'Yampa River', main: 'Green River', reach_id: 'yampa_river', location: 'Echo Park, Dinosaur NM, CO', coord: [-108.98454, 40.52638] },
+      { id: 'conf_littlesnake_yampa', name: 'Little Snake & Yampa River Confluence', trib: 'Little Snake River', main: 'Yampa River', reach_id: 'little_snake_river', location: 'Lily Park / Dinosaur NM, CO', coord: [-108.4564, 40.45216] },
       { id: 'conf_white_green', name: 'White River & Green River Confluence', trib: 'White River', main: 'Green River', reach_id: 'white_river', location: 'Ouray, UT', coord: [-109.68023, 40.06197] },
       { id: 'conf_duchesne_green', name: 'Duchesne River & Green River Confluence', trib: 'Duchesne River', main: 'Green River', reach_id: 'duchesne_river', location: 'Ouray, UT', coord: [-109.67989, 40.06228] },
       { id: 'conf_price_green', name: 'Price River & Green River Confluence', trib: 'Price River', main: 'Green River', reach_id: 'price_river', location: 'Desolation Canyon, UT', coord: [-110.1057, 39.1794] },
@@ -3988,7 +4083,27 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
       dataHtml,
       ...(apiSpec || {})
     });
-    const popup = new maplibregl.Popup({ offset: 10 }).setHTML(popupHtml);
+    // Anchor river info popup off to the clear side of the clicked segment so it never obscures the reach
+    let popupAnchor = 'left';
+    let popupOffset = [36, 0];
+    if (map && lngLat) {
+      try {
+        const pt = map.project(lngLat);
+        const w = map.getCanvas()?.clientWidth || window.innerWidth || 1200;
+        const h = map.getCanvas()?.clientHeight || window.innerHeight || 800;
+        const openLeft = pt.x > w * 0.5;
+        const nearTop = pt.y < h * 0.35;
+        const nearBottom = pt.y > h * 0.65;
+        if (openLeft) {
+          popupAnchor = nearTop ? 'top-right' : (nearBottom ? 'bottom-right' : 'right');
+          popupOffset = nearTop ? [-30, 24] : (nearBottom ? [-30, -24] : [-36, 0]);
+        } else {
+          popupAnchor = nearTop ? 'top-left' : (nearBottom ? 'bottom-left' : 'left');
+          popupOffset = nearTop ? [30, 24] : (nearBottom ? [30, -24] : [36, 0]);
+        }
+      } catch (_) {}
+    }
+    const popup = new maplibregl.Popup({ anchor: popupAnchor, offset: popupOffset }).setHTML(popupHtml);
     showFeaturePopup(popup, lngLat);
     return popup;
   }
@@ -4942,9 +5057,10 @@ function renderMetrics(metrics) {
 
     const flowVal = Number(t.flow_cfs || 0);
     const flowText = (t.flow_cfs != null && !isNaN(t.flow_cfs)) ? Number(t.flow_cfs).toLocaleString() : 'Offline';
+    const isDelayedCanal = t.data_status === 'delayed' || t.status === 'delayed';
     const flowDisplayHtml = (t.flow_cfs != null && !isNaN(t.flow_cfs))
-      ? `${Number(t.flow_cfs).toLocaleString()} <span style="font-size:11px; font-weight:600; color:#5c5346;">cfs</span>`
-      : `<span style="font-size:13px; font-weight:700; color:#5c5346;">Offline (Maintenance)</span>`;
+      ? `${Number(t.flow_cfs).toLocaleString()} <span style="font-size:11px; font-weight:600; color:#5c5346;">cfs</span>${isDelayedCanal ? ' <span style="font-size:9.5px; font-weight:700; color:#b45309;">(Monthly USGS — Delayed)</span>' : ''}`
+      : `<span style="font-size:13px; font-weight:700; color:#5c5346;">Offline (Discontinued)</span>`;
 
     const el = document.createElement('div');
     el.className = 'cfs-marker-wrap';
@@ -5135,6 +5251,36 @@ function renderMetrics(metrics) {
       geometry: { type: 'Point', coordinates: [r.lon, r.lat] }
     });
   });
+
+  // Visually nudge any gage point that sits directly on a dam wall (~<1.2 km)
+  // so it doesn't collide with the dam icon while keeping underlying station data intact.
+  const damList = (typeof cachedGeography !== 'undefined' && cachedGeography?.dams) ? cachedGeography.dams : [];
+  if (damList.length > 0) {
+    const MIN_SEP_DEG = 0.014; // ~1.5 km visual clearance off dam face
+    allStationFeatures.forEach(feat => {
+      if (feat.properties?.station_type === 'reservoir') return;
+      const coords = feat.geometry?.coordinates;
+      if (!coords || coords.length < 2) return;
+      let [lon, lat] = coords;
+      for (const dam of damList) {
+        if (dam.lon == null || dam.lat == null) continue;
+        const dx = lon - dam.lon;
+        const dy = lat - dam.lat;
+        const dist = Math.hypot(dx, dy);
+        if (dist < MIN_SEP_DEG) {
+          if (dist < 1e-6) {
+            lat = dam.lat - MIN_SEP_DEG;
+          } else {
+            const scale = MIN_SEP_DEG / dist;
+            lon = dam.lon + dx * scale;
+            lat = dam.lat + dy * scale;
+          }
+          feat.geometry.coordinates = [lon, lat];
+          break;
+        }
+      }
+    });
+  }
 
   const gaugesGeoJSON = {
     type: 'FeatureCollection',
@@ -5659,7 +5805,7 @@ function populateTelemetryTable(metrics) {
     ...metrics.streamflows.map(s => {
       let b = "Upper Basin";
       if (s.id === "09380000") b = "Upper/Lower Divide";
-      else if (["09402000", "09415000", "09426000", "09429100", "09474000", "09520500", "09498500", "09511300"].includes(s.id)) b = "Lower Basin";
+      else if (["09402000", "09415000", "09426000", "09429100", "09466500", "09469500", "09474000", "09512165", "09514100", "09519800", "09520500", "09498500", "09511300"].includes(s.id)) b = "Lower Basin";
       const readingStr = s.flow_cfs != null ? `${s.flow_cfs.toLocaleString()} cfs` : 'Telemetry Offline';
       return {
         id: s.id,

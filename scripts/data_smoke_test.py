@@ -260,6 +260,35 @@ def check_sqlite_and_parity(failures: list[str]) -> None:
         if rep is not None and not rep.get("timestamps"):
             failures.append(f"replay_{w}.json missing timestamps array")
 
+    # River network reach <-> gage parity (guards against NaN reaches and orphaned streamflow gages)
+    rn = load_json("river_network.geojson")
+    if rn is not None and lm is not None:
+        by_id = {}
+        for sec in ("streamflows", "tunnels", "canals"):
+            for s in lm.get(sec, []):
+                by_id[str(s["id"])] = s
+        for _, v in lm.get("dam_releases", {}).items():
+            sid = str(v["id"])
+            by_id[sid] = v
+            by_id[sid.replace("_", "-")] = v
+
+        reach_gages = set()
+        for feat in rn.get("features", []):
+            p = feat.get("properties", {})
+            rid = p.get("reach")
+            if p.get("reach_type") == "submerged_path":
+                continue
+            gid = p.get("gauge_id")
+            if gid:
+                reach_gages.add(str(gid))
+            st = by_id.get(str(gid)) if gid else None
+            if not gid or not st or st.get("flow_cfs") is None:
+                failures.append(f"river_network reach '{rid}' has unresolved gauge_id={gid}")
+
+        for s in lm.get("streamflows", []):
+            if str(s["id"]) not in reach_gages:
+                failures.append(f"Active streamflow gage {s['id']} ({s.get('name')}) is not assigned to any reach")
+
     conn.close()
 
 
