@@ -2661,7 +2661,7 @@ async function loadData(forceLive = false) {
   }
 }
 
-function formatTimestamp(isoString) {
+function formatTimestamp(isoString, opts = {}) {
   if (!isoString) return "Timestamp unavailable";
   try {
     // If it's a date-only string like "2026-09-30", parse with local midday to prevent UTC day-rollback
@@ -2670,7 +2670,7 @@ function formatTimestamp(isoString) {
       const dateObj = new Date(y, m - 1, d, 12, 0, 0);
       return dateObj.toLocaleDateString('en-US', {
         month: 'short', day: 'numeric', year: 'numeric'
-      }) + " (Daily Close)";
+      }) + (opts.isMonthly ? ' <span style="color:#b45309; font-weight:700;">(Monthly USGS Reporting)</span>' : " (Daily Close)");
     }
     const d = new Date(isoString);
     if (isNaN(d.getTime())) return "Timestamp unavailable";
@@ -2679,18 +2679,26 @@ function formatTimestamp(isoString) {
     const isDifferentYear = d.getFullYear() !== now.getFullYear();
     const ageHours = (now.getTime() - d.getTime()) / (1000 * 3600);
 
-    const formatted = d.toLocaleString('en-US', {
-      month: 'short', day: 'numeric',
-      ...(isDifferentYear ? { year: 'numeric' } : {}),
-      hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
-    });
+    const formatted = opts.isMonthly
+      ? d.toLocaleDateString('en-US', { month: 'short', day: 'numeric', ...(isDifferentYear ? { year: 'numeric' } : {}) })
+      : d.toLocaleString('en-US', {
+          month: 'short', day: 'numeric',
+          ...(isDifferentYear ? { year: 'numeric' } : {}),
+          hour: 'numeric', minute: '2-digit', timeZoneName: 'short'
+        });
 
-    if (ageHours > 72) {
+    if (opts.isMonthly) {
+      return `${formatted} <span style="color:#b45309; font-weight:700;">(Monthly USGS Batch)</span>`;
+    }
+    if (ageHours > 24 * 90) {
       return `${formatted} <span style="color:#b91c1c; font-weight:700;">(Inactive Station / Historical)</span>`;
+    }
+    if (ageHours > 72) {
+      return `${formatted} <span style="color:#b45309; font-weight:700;">(Delayed Telemetry)</span>`;
     }
     return formatted;
   } catch (e) {
-    return "Today";
+    return "Timestamp unavailable";
   }
 }
 
@@ -4432,14 +4440,14 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           'line-cap': 'round'
         },
         paint: {
-          'line-color': '#0f172a',
+          'line-color': '#0369a1',
           'line-width': [
             'interpolate', ['linear'], ['zoom'],
-            6, ['*', ['coalesce', ['get', 'weight'], 2.8], 2.2],
-            10, ['*', ['coalesce', ['get', 'weight'], 2.8], 2.6],
-            13, ['*', ['coalesce', ['get', 'weight'], 2.8], 3.0]
+            6, ['*', ['coalesce', ['get', 'weight'], 2.8], 1.7],
+            10, ['*', ['coalesce', ['get', 'weight'], 2.8], 2.0],
+            13, ['*', ['coalesce', ['get', 'weight'], 2.8], 2.3]
           ],
-          'line-opacity': 0.90
+          'line-opacity': 0.45
         }
       });
       map.addLayer({
@@ -4453,15 +4461,14 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
           'line-cap': 'round'
         },
         paint: {
-          'line-color': '#f8fafc',
+          'line-color': '#38bdf8',
           'line-width': [
             'interpolate', ['linear'], ['zoom'],
             6, ['coalesce', ['get', 'weight'], 2.8],
             10, ['*', ['coalesce', ['get', 'weight'], 2.8], 1.2],
             13, ['*', ['coalesce', ['get', 'weight'], 2.8], 1.4]
           ],
-          'line-dasharray': [3, 2.5],
-          'line-opacity': 1.0
+          'line-opacity': 0.95
         }
       });
 
@@ -4548,7 +4555,7 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
             <div style="font-size:11px; line-height:1.4; color:#3e3226; margin-top:4px;">
               <strong>Destination:</strong> ${t.destination || t.to}<br>
               <strong>Length:</strong> ${t.length_miles} miles<br>
-              ${t.timestamp ? `<strong>Measured:</strong> ${formatTimestamp(t.timestamp)}<br>` : ''}
+              ${t.timestamp ? `<strong>Measured:</strong> ${formatTimestamp(t.timestamp, { isMonthly: t.id === '09426650' || t.id === '09522000' })}<br>` : ''}
               ${singleSentenceNote ? `<div style="margin-top:4px; font-size:10.5px; color:#5c5346;">${singleSentenceNote}</div>` : ''}
             </div>
             ${formatPortalHtml(portal, '#2b5c8f')}
@@ -5083,7 +5090,7 @@ function renderMetrics(metrics) {
           <strong>Length:</strong> ${lengthText}<br>
           ${fromText}<br>
           ${toText}<br>
-          <strong>Last Measured:</strong> ${formatTimestamp(t.timestamp)}
+          <strong>Last Measured:</strong> ${formatTimestamp(t.timestamp, { isMonthly: t.id === '09426650' || t.id === '09522000' })}
         </div>
         ${formatPortalHtml(portal, '#2b5c8f')}
       </div>
