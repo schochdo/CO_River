@@ -41,6 +41,8 @@ CO_SESSIONS = [
     '3dae7038-a3a4-40ce-93c4-d2794b6a2760',
     '1e3faf53-51a7-4310-a9d4-1073625ba885',
     '467b3a1d-e422-4f38-adfa-b8486816d44f',
+    'e471faf0-d761-4dbf-823b-d421070fae42',
+    '9a49a947-4c83-4d71-86ea-403fc9fd1c68',
 ]
 
 SESSION_BASE_TITLES = {
@@ -58,7 +60,42 @@ SESSION_BASE_TITLES = {
     '3dae7038-a3a4-40ce-93c4-d2794b6a2760': 'Session 12: SQLite Single Source of Truth, Raw Archive & 2005–2024 Water Budget',
     '1e3faf53-51a7-4310-a9d4-1073625ba885': 'Session 13: Final Submission Cleanup, Baseline Reconciliation & Notebook Rewrite',
     '467b3a1d-e422-4f38-adfa-b8486816d44f': 'Session 14: Presentation Prep, Sidebar Polish & 3D Terrain Fixes',
+    'e471faf0-d761-4dbf-823b-d421070fae42': 'Session 15: Declarative River Network Rebuild, Dam Metadata & Gage Snapping',
+    '9a49a947-4c83-4d71-86ea-403fc9fd1c68': 'Session 16: Link Lock, 4-Rule HCU Reach/Gage Audit & Flow Replay Hydrograph',
 }
+
+
+def discover_new_co_sessions():
+    """Auto-discover any newer CO_River Antigravity sessions after Session 16."""
+    brain_root = os.path.expanduser('~/.gemini/antigravity/brain')
+    if not os.path.isdir(brain_root):
+        return
+    known = set(CO_SESSIONS)
+    # Cutoff: only auto-append sessions newer than Session 16's start (2026-12-04) so old unrelated/scratch sessions aren't pulled in
+    cutoff_ts = datetime(2026, 12, 4, 0, 0, tzinfo=timezone.utc).timestamp()
+    discovered = []
+    for cid in os.listdir(brain_root):
+        if cid in known:
+            continue
+        tpath = os.path.join(brain_root, cid, '.system_generated', 'logs', 'transcript.jsonl')
+        if not os.path.isfile(tpath):
+            continue
+        mtime = os.path.getmtime(tpath)
+        if mtime < cutoff_ts:
+            continue
+        try:
+            with open(tpath, 'r', encoding='utf-8', errors='ignore') as tf:
+                head = tf.read(200000)
+            if '/CO_River' in head:
+                discovered.append((mtime, cid))
+        except OSError:
+            continue
+    for _, cid in sorted(discovered):
+        CO_SESSIONS.append(cid)
+        SESSION_BASE_TITLES.setdefault(cid, f'Session {len(CO_SESSIONS)}: Development Session')
+
+
+discover_new_co_sessions()
 
 def extract_gemini_web_pdf_turns(pdf_path, dest_rel_src):
     """Extract User prompt / Response turns from a Gemini Web exported PDF via macOS PDFKit."""
