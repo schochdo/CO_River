@@ -1,5 +1,13 @@
 # Project To-Do List
 
+## Active Work Items
+
+- [ ] **Confirm Remaining Dam & Station Portal Links (`data/verified_links.csv`, `scripts/check_link_lock.py`):**
+  - [ ] Manually open and confirm the remaining `15` `unconfirmed` live data-portal URLs (`5/20` confirmed so far by `DS`).
+  - [ ] Decide whether to also append `#storage/` to USBR `dashboard.html` links in `web/index.html`, `web/telemetry.html`, `web/pipeline.html`, and `web/data/water_budget.json`.
+- [ ] **River Reach & Gage Tagging Rule Audit (`src/rebuild_river_network.py`, `web/app.js`, `src/audit_river_network.py`):**
+  - [ ] Replace ad-hoc gage-splitting and cross-dam gage reuse with a deterministic Hydrologic Control Unit rule system and lock confirmed reach assignments.
+
 ## Completed Pre-Submission Items
 
 - [x] **Data & Hydrologic Smoke Test (`scripts/data_smoke_test.py` & `npm test`):**

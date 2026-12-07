@@ -276,10 +276,22 @@ def check_sqlite_and_parity(failures: list[str]) -> None:
         for feat in rn.get("features", []):
             p = feat.get("properties", {})
             rid = p.get("reach")
-            if p.get("reach_type") == "submerged_path":
+            rtype = p.get("reach_type")
+            if rtype in ("submerged_path", "ungaged"):
+                if p.get("gauge_id") is not None:
+                    failures.append(f"river_network {rtype} reach '{rid}' must not carry gauge_id={p.get('gauge_id')}")
+                continue
+            formula = p.get("flow_formula")
+            if formula:
+                for _, sid in formula:
+                    st = by_id.get(str(sid))
+                    if not st or st.get("flow_cfs") is None:
+                        failures.append(f"river_network mass_balance reach '{rid}' has unresolved term {sid}")
                 continue
             gid = p.get("gauge_id")
             if gid:
+                if str(gid) in reach_gages:
+                    failures.append(f"river_network gage '{gid}' is reused across multiple direct reaches (including '{rid}')")
                 reach_gages.add(str(gid))
             st = by_id.get(str(gid)) if gid else None
             if not gid or not st or st.get("flow_cfs") is None:

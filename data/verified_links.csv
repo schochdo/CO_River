@@ -1,0 +1,21 @@
+url,status,confirmed_by,confirmed_on,page_title_seen,title_seen_on,used_by,notes
+https://dwr.state.co.us/Tools/Stations/DILRESCO,unconfirmed,,,DILRESCO,2026-12-04,damUrls.dillon_dam; exactResUrls.dillon_reservoir,uses changed; re-confirm (was: exactResUrls.dillon_reservoir)
+https://dwr.state.co.us/Tools/Stations/GRARESCO,unconfirmed,,,GRARESCO,2026-12-04,damUrls.granby_dam; exactResUrls.lake_granby,uses changed; re-confirm (was: exactResUrls.lake_granby)
+https://dwr.state.co.us/Tools/Stations/HOMRESCO,confirmed,DS,12/4/26,HOMRESCO,2026-12-04,damUrls.homestake_dam; exactResUrls.homestake_reservoir,
+https://streamflow.watershedconnection.com/?location=Roosevelt%20Lake%20(Roosevelt%20Dam),unconfirmed,,,Watershed Connection - Station,2026-12-06,damUrls.theodore_roosevelt_dam,
+https://waterdata.usgs.gov/monitoring-location/09424150/#parameterCode=00060,confirmed,DS,12/4/26,"Colorado River Aqueduct Near Parker Dam, Az-ca - USGS Water Data for the Nation",2026-12-04,fixed:USGS NWIS #09424150,
+https://waterdata.usgs.gov/monitoring-location/09426650/#parameterCode=00060,confirmed,DS,12/4/26,Central Arizona Project Canal at Havasu Pumping PL - USGS Water Data for the Nation,2026-12-04,fixed:USGS NWIS #09426650,
+https://waterdata.usgs.gov/monitoring-location/09429500/#parameterCode=00060,unconfirmed,,,"Colorado River Below Imperial Dam, Az-ca - USGS Water Data for the Nation",2026-12-06,damUrls.imperial_dam,
+https://waterdata.usgs.gov/monitoring-location/09522000/#parameterCode=00060,unconfirmed,,,"Colorado River at Nib, Above Morelos Dam, AZ - USGS Water Data for the Nation",2026-12-04,damUrls.morelos_dam; fixed:USGS NWIS #09522000 at Northerly International Boundary,uses changed; re-confirm (was: fixed:USGS NWIS #09522000 at Northerly International Boundary)
+https://waterdata.usgs.gov/monitoring-location/09527700/#parameterCode=00060,confirmed,DS,12/4/26,All-american Canal Below Drop 2 Reservoir Outlet - USGS Water Data for the Nation,2026-12-04,fixed:USGS NWIS #09527700,
+https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html,unconfirmed,,,Lower Colorado River Operations | Lower Colorado Region | Bureau of Reclamation,2026-12-04,fixed:USBR Hourly Dam Operations (Davis Dam); fixed:USBR Hourly Dam Operations (Hoover Dam); fixed:USBR Hourly Dam Operations (Parker Dam),
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/2000/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.green_mountain_dam; exactResUrls.green_mountain,uses changed; re-confirm (was: exactResUrls.green_mountain)
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/2002/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.ruedi_dam,
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/913/dashboard.html#storage/,confirmed,DS,12/4/26,,2026-12-06,damUrls.blue_mesa_dam; exactResUrls.blue_mesa,
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/917/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.flaming_gorge_dam; exactResUrls.flaming_gorge,uses changed; re-confirm (was: exactResUrls.flaming_gorge)
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/919/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.glen_canyon_dam; exactResUrls.lake_powell,uses changed; re-confirm (was: exactResUrls.lake_powell)
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/920/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.navajo_dam; exactResUrls.navajo_reservoir,uses changed; re-confirm (was: exactResUrls.navajo_reservoir)
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/921/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.hoover_dam; exactResUrls.lake_mead,uses changed; re-confirm (was: exactResUrls.lake_mead)
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/922/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.davis_dam; exactResUrls.lake_mohave,uses changed; re-confirm (was: exactResUrls.lake_mohave)
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/923/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.parker_dam; exactResUrls.lake_havasu,uses changed; re-confirm (was: exactResUrls.lake_havasu)
+https://www.usbr.gov/uc/water/hydrodata/reservoir_data/958/dashboard.html#storage/,unconfirmed,,,,2026-12-06,damUrls.mcphee_dam,

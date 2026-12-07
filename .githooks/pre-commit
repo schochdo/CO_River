@@ -28,3 +28,7 @@ done
 # 3. Fast offline link policy check (blocks rate-limited CDWR API & raw USBR CSV links)
 echo "[pre-commit] Checking link policies (offline)..."
 "$PYTHON_BIN" scripts/audit_links.py --offline
+
+# 4. Dam/station link lock (blocks if app.js links drift from data/verified_links.csv)
+echo "[pre-commit] Checking dam/station link lock..."
+"$PYTHON_BIN" scripts/check_link_lock.py

@@ -42,6 +42,9 @@ jobs:
       - name: Offline Link Policy Gate
         run: python3 scripts/audit_links.py --offline
 
+      - name: Dam/Station Link Lock (offline)
+        run: python3 scripts/check_link_lock.py
+
       - name: Headless Chrome Layout & Runtime Smoke Test (9 Pages x 2 Viewports)
         run: node scripts/smoke_test.js
 
@@ -61,3 +64,6 @@ jobs:
 
       - name: Audit All User-Facing External URLs
         run: python3 scripts/audit_links.py
+
+      - name: Dam/Station Link Title Check (live)
+        run: python3 scripts/check_link_lock.py --live

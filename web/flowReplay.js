@@ -541,14 +541,30 @@
           // Note: USBR hourly dam releases (Hoover, Davis, Parker) are not in the USGS NWIS 7D/30D archive;
           // do not substitute upstream/downstream USGS proxy gages for regulated dam reaches.
 
-          let flow = reach.properties.flow_cfs;
-          if (flowSeries && flowSeries[index] !== undefined && flowSeries[index] !== null) {
-            flow = flowSeries[index];
-          }
-
           const cat = reach.properties.category || 'mainstem';
           const rType = reach.properties.reach_type;
           const rName = reach.properties.reach || '';
+          const formula = reach.properties.flow_formula;
+
+          let flow = reach.properties.flow_cfs;
+          if (rType === 'ungaged') {
+            flow = null;
+          } else if (Array.isArray(formula) && formula.length > 0) {
+            let sum = 0;
+            let ok = true;
+            for (const [sign, sid] of formula) {
+              const sArr = stations[sid];
+              if (sArr && sArr[index] != null) {
+                sum += Number(sign) * Number(sArr[index]);
+              } else {
+                ok = false;
+                break;
+              }
+            }
+            if (ok) flow = Math.max(0, Math.round(sum * 10) / 10);
+          } else if (flowSeries && flowSeries[index] !== undefined && flowSeries[index] !== null) {
+            flow = flowSeries[index];
+          }
 
           // Recompute reach weight via sqrt(Q) hydrologic formula with vivid responsive pulse
           let weight = 2.4;
@@ -574,6 +590,10 @@
             weight = 1.8;
             healthColor = '#0369a1';
             healthLabel = 'Submerged River Channel';
+          } else if (rType === 'ungaged') {
+            weight = 2.2;
+            healthColor = '#648299';
+            healthLabel = 'Ungaged Reach';
           } else if (rType === 'canal' || rName === 'div_canal_alimentador_central') {
             healthColor = '#0284c7';
             healthLabel = '1944 Treaty Delivery';
