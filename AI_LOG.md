@@ -2,7 +2,9 @@
 
 ## Project: Colorado River Basin Hydrologic Pipeline & Dashboard
 
-This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **13 Antigravity IDE Sessions (`Sep 27 – Nov 26, 2026`, `865` total archived prompt/response turns including `10` exported Gemini Web meta-prompting PDFs)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable and filterable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
+<!-- AUTO-SUMMARY-START -->
+This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **16 Antigravity IDE Sessions (Sep 27 – Dec 07, `1,018` total archived turns; `141.02M` input / `15.97M` output / `3331.06M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
+<!-- AUTO-SUMMARY-END -->
 
 ---
 
@@ -19,24 +21,30 @@ flowchart LR
 
 ---
 
-## 2. Master Session Index (Sessions 1–13 + Pre-Development Prototyping)
+<!-- AUTO-INDEX-START -->
+## 2. Master Session Index (Sessions 1–16 + Pre-Development Prototyping)
 
-| Session | Date Span (Mountain Time) | Turns | Primary Models Verified in Transcript | Core Deliverables |
-| :--- | :--- | ---: | :--- | :--- |
-| **Pre-Dev + Web PDFs** | `2026-09-22` & Meta-Prompting | 78 | Gemini Web (Argon) | Initial Sep 22 wireframes (`mockups/`) + `10` exported domain-validation & anti-drift prompt PDFs (`35` matched `Argon → Flash` prompts). |
-| **Session 1** (`020c8971`) | `2026-09-27` – `2026-10-14` | 125 | Gemini 3.8 Flash (`95`), Gemini 3.1 Pro (`22`), Claude Sonnet/Opus 4.6 (`8`) | Initial repo architecture, MapLibre 3D terrain, USGS/CDWR ingestion, screen-space label collision avoidance, 7-reservoir & Front Range expansion. |
-| **Session 2** (`bbab402d`) | `2026-10-15` – `2026-10-18` | 47 | Gemini 3.8 Flash (`47`) | Dynamic Sankey prototype, hourly ingestion workflow, mobile navigation, dynamic reservoir shorelines, and rate-vs-volume (`cfs` vs. `MAF`) separation. |
-| **Session 3** (`4435b62e`) | `2026-10-21` – `2026-11-01` | 67 | Gemini 3.8 Flash (`60`), Claude Opus 4.6 (`7`) | Intermediate USGS gages, NHDPlus confluence splitting, dedicated Monitoring Gages registry (`web/telemetry.html`), and editorial overview layout. |
-| **Session 4** (`2f11e2b7`) | `2026-11-02` – `2026-11-04` | 20 | Gemini 3.8 Flash (`18`), Claude Sonnet 4.6 (`2`) | Chart terminology audit (`Sankey` vs. `Minard`), `DAT1001` introductory framing, Lower Basin USBR link repairs, and right-anchored metrics drawer. |
-| **Session 5** (`58cfdbf8`) | `2026-11-06` – `2026-11-19` | 229 | Gemini 3.8 Flash (`227`), Claude Sonnet 4.6 (`2`) | Richards–Baker Flashiness (`RBI`), 0.00m river topology snapping, 7D/30D empirical Flow Replay, Law of the River compendium, and elevation profile. |
-| **Session 6** (`f3a97760`) | `2026-11-19` – `2026-11-20` | 57 | Gemini 3.8 Flash (`57`) | Facility database deduplication, USBR dam release integration, SQLite analytical views, and academic AI disclosure compilation. |
-| **Session 7** (`aad5e810`) | `2026-11-20` – `2026-11-23` | 153 | Gemini 3.8 Flash (`78`), Gemini 4 Neon (`36`), Gemini 4 Argon (`28`), GPT-OSS 120B (`9`), Claude Sonnet 4.6 (`1`), Hydrogen (`1`) | Warm-sandstone palette unification (`web/editorial.css`), Sankey margin brackets, 5-into-1 notebook consolidation, Shoshone `1,250 cfs` right, and 13 dead-link fixes. |
-| **Session 8** (`6ce2ac97`) | `2026-11-23` (`10:56–11:37`) | 18 | Gemini 4 Neon (`18`) | Mobile chart axis/filter fixes, unified headless Chrome CDP smoke test (`scripts/smoke_test.js`), legacy mockup archiving, and `web/dashboard.js` extraction. |
-| **Session 9** (`9d47a40f`) | `2026-11-23` (`11:40–12:15`) | 13 | Gemini 4 Neon (`13`) | Historical Analysis sidebar reorganization, Lake Powell `3,525 ft` / `3,490 ft` threshold labels, and post-1963 Compact natural-flow vs. release fix. |
-| **Session 10** (`6ab8037f`) | `2026-11-24` (`12:14–12:46`) | 11 | Gemini 4 Neon (`11`) | Mountain Time sorting in AI Dialogue Archive, runnable Python/REST snippets in map popups, monthly canal reporting (`09426650`, `09522000`), and discontinued gage handling. |
-| **Session 11** (`c53e1b6e`) | `2026-11-24` – `2026-11-25` | 19 | Gemini 4 Neon (`18`), Gemini 3.8 Flash (`1`) | Authoritative USBR Lees Ferry Natural Flow (`1906–2024`), true daily USGS `RBI` (`WY 2016–2025`), `WY 2021` Dirty Devil vs. Cisco event study, and statutory state shares. |
-| **Session 12** (`3dae7038`) | `2026-11-25` (`15:03–17:52`) | 11 | Gemini 4 Carbon (`6`), Gemini 3.8 Flash (`3`), Claude Opus 5.5 (`2`) | Immutable `data/raw/` archive + SHA-256 `MANIFEST.csv`, clean-slate SQLite SSOT (`31` tables), pure SQL-to-JSON exporter (`10` contracts), and `data_smoke_test.py`. |
-| **Session 13** (`1e3faf53`) | `2026-11-25` – `2026-11-26` | 21 | Gemini 4 Carbon (`8`), Gemini 3.8 Flash (`8`), Claude Opus 5.5 (`3`), Gemini 4 Neon (`1`), Claude Sonnet 5.5 (`1`) | 15-cell submission notebook rewrite, 1928 BCPA PDF `#page` citations, unified `2000–2024` baseline (`v2.4.7`), AI archive model tags + KaTeX + pipeline flowcharts (`v2.4.8`). |
+| Session | Date Span (MT) | Turns | Input / Output / Cache Tokens | Primary Models | Focus |
+| :--- | :--- | ---: | ---: | :--- | :--- |
+| **Pre-Dev + Web PDFs** | `2026-09-22` & PDFs | 84 | N/A (Web PDF export) | Gemini Web (Argon) | Initial wireframes & 10 exported domain-validation PDFs |
+| **Session 1** (`020c8971`) | `Sep 27 – Oct 14` | 125 | `8.23M` / `791.0k` / `154.01M` | Gemini 3.8 Flash (High) (`67`), Gemini 3.8 Flash (Medium) (`28`), Gemini 3.1 Pro (High) (`22`) | Initial Architecture & Planning Interview |
+| **Session 2** (`bbab402d`) | `Oct 15–18` | 47 | `10.58M` / `1.48M` / `278.15M` | Gemini 3.8 Flash (High) (`47`) | Hydrology Pipelines & Live USGS Automation |
+| **Session 3** (`4435b62e`) | `Oct 21 – Nov 01` | 67 | `14.08M` / `847.1k` / `356.38M` | Gemini 3.8 Flash (Low) (`57`), Claude Opus 4.6 (Thinking) (`7`), Gemini 3.8 Flash (High) (`3`) | Basin Cartography & Visual Flow Balance |
+| **Session 4** (`2f11e2b7`) | `Nov 02–04` | 20 | `3.23M` / `223.4k` / `38.46M` | Gemini 3.8 Flash (Medium) (`18`), Claude Sonnet 4.6 (Thinking) (`2`) | Reservoir Dynamics & Minard Flow Replay |
+| **Session 5** (`58cfdbf8`) | `Nov 06–19` | 229 | `44.11M` / `7.68M` / `1531.24M` | Gemini 3.8 Flash (High) (`184`), Gemini 3.8 Flash (Medium) (`28`), Gemini 3.8 Flash (Low) (`15`) | ML Richards-Baker Flashiness & Legal Accounting |
+| **Session 6** (`f3a97760`) | `Nov 19–20` | 57 | `1.45M` / `161.0k` / `54.38M` | Gemini 3.8 Flash (Low) (`57`) | Deep Architecture Defense & Academic Disclosure |
+| **Session 7** (`aad5e810`) | `Nov 20–23` | 153 | `30.31M` / `2.74M` / `621.26M` | Gemini 3.8 Flash (High) (`31`), Gemini 4 Argon (Low) (`27`), Gemini 3.8 Flash (Medium) (`25`) | Corridor Palette Unification, Sankey Brackets & Single Notebook Consolidation |
+| **Session 8** (`6ce2ac97`) | `Nov 23` | 18 | `320.8k` / `46.3k` / `5.11M` | Gemini 4 Neon (Low) (`18`) | Mobile Layout, CDP Smoke Test & Dashboard Module Extraction |
+| **Session 9** (`9d47a40f`) | `Nov 23` | 13 | `203.6k` / `39.8k` / `4.88M` | Gemini 4 Neon (Low) (`13`) | Historical Sidebar, Reservoir Thresholds & Post-1963 Inflow Fix |
+| **Session 10** (`6ab8037f`) | `Nov 24` | 11 | `1.65M` / `165.2k` / `28.87M` | Gemini 4 Neon (High) (`11`) | AI Archive Date Fix, Runnable Popup API Code & Monthly Canals |
+| **Session 11** (`c53e1b6e`) | `Nov 24–25` | 19 | `4.69M` / `309.7k` / `32.65M` | Gemini 4 Neon (High) (`18`), Gemini 3.8 Flash (Low) (`1`) | USBR Natural Flow, Daily RBI, Tributary Hydrology & Link Audit |
+| **Session 12** (`3dae7038`) | `Nov 25` | 11 | `6.27M` / `452.1k` / `42.07M` | Gemini 4 Carbon (High) (`6`), Gemini 3.8 Flash (Low) (`3`), Claude Opus 5.5 (High) (`2`) | SQLite Single Source of Truth, Raw Archive & 2005–2024 Water Budget |
+| **Session 13** (`1e3faf53`) | `Nov 25–27` | 42 | `8.56M` / `559.7k` / `85.00M` | Gemini 4 Neon (Low) (`19`), Gemini 3.8 Flash (Low) (`8`), Gemini 4 Carbon (Low) (`6`) | Final Submission Cleanup, Baseline Reconciliation & Notebook Rewrite |
+| **Session 14** (`467b3a1d`) | `Dec 02–03` | 57 | `2.79M` / `104.6k` / `20.77M` | Gemini 4 Hydrogen (Low) (`37`), Gemini 4 Carbon (Medium) (`9`), Gemini 4 Neon (Medium) (`8`) | Presentation Prep, Sidebar Polish & 3D Terrain Fixes |
+| **Session 15** (`e471faf0`) | `Dec 03` | 38 | `2.84M` / `207.7k` / `45.42M` | Gemini 4 Neon (Low) (`18`), Gemini 4 Neon (XHigh) (`15`), Gemini 4 Hydrogen (Low) (`4`) | Declarative River Network Rebuild, Dam Metadata & Gage Snapping |
+| **Session 16** (`9a49a947`) | `Dec 04–07` | 27 | `1.71M` / `166.7k` / `32.42M` | Gemini 4 Neon (Low) (`16`), Claude Sonnet 5.5 (Low) (`7`), Gemini 4 Carbon (High) (`2`) | Link Lock, 4-Rule HCU Reach/Gage Audit & Flow Replay Hydrograph |
+| **Total** | **`Sep 27 – Dec 07`** | **1,018** | **`141.02M` / `15.97M` / `3331.06M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
+<!-- AUTO-INDEX-END -->
 
 ---
 

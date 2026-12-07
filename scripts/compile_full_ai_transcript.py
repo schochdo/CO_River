@@ -1759,5 +1759,104 @@ def main():
     print(f"\nSuccessfully compiled Colorado River dialogue archive to: {out_file}")
     print(f"File size: {os.path.getsize(out_file):,} bytes")
 
+    sync_ai_log_md(root_dir, all_dialogues, session_bounds, format_date_span)
+
+
+def _fmt_tok(n):
+    if n >= 1_000_000:
+        return f"{n / 1_000_000:.2f}M"
+    if n >= 1_000:
+        return f"{n / 1_000:.1f}k"
+    return str(n)
+
+
+def sync_ai_log_md(repo_dir, dialogues, session_bounds, format_date_span):
+    """Auto-update summary header and Master Session Index (with verified token totals) in AI_LOG.md."""
+    ai_log_path = os.path.join(repo_dir, 'AI_LOG.md')
+    if not os.path.isfile(ai_log_path):
+        return
+    with open(ai_log_path, 'r', encoding='utf-8') as f:
+        txt = f.read()
+    if '<!-- AUTO-SUMMARY-START -->' not in txt or '<!-- AUTO-INDEX-START -->' not in txt:
+        return
+
+    # Aggregate verified token counts directly from transcript.jsonl
+    tok_by_session = {}
+    for cid in CO_SESSIONS:
+        tpath = os.path.expanduser(f'~/.gemini/antigravity/brain/{cid}/.system_generated/logs/transcript.jsonl')
+        inp = outp = cache = 0
+        if os.path.isfile(tpath):
+            with open(tpath, 'r', encoding='utf-8', errors='ignore') as tf:
+                for line in tf:
+                    try:
+                        obj = json.loads(line)
+                    except Exception:
+                        continue
+                    inp += int(obj.get('input_tokens') or 0)
+                    outp += int(obj.get('output_tokens') or 0)
+                    cache += int(obj.get('cache_read_tokens') or 0)
+        tok_by_session[cid] = (inp, outp, cache)
+
+    # Aggregate turns & models per session from compiled dialogues
+    turns_by_session = {}
+    models_by_session = {}
+    for d in dialogues:
+        sid = d.get('session_id')
+        turns_by_session[sid] = turns_by_session.get(sid, 0) + 1
+        m = d.get('model_label') or 'Unknown'
+        models_by_session.setdefault(sid, {})
+        models_by_session[sid][m] = models_by_session[sid].get(m, 0) + 1
+
+    all_starts = [b[0] for cid, b in session_bounds.items() if cid in CO_SESSIONS]
+    all_ends = [b[1] for cid, b in session_bounds.items() if cid in CO_SESSIONS]
+    overall_span = format_date_span(min(all_starts), max(all_ends)) if all_starts else '2026'
+    tot_inp = sum(v[0] for v in tok_by_session.values())
+    tot_out = sum(v[1] for v in tok_by_session.values())
+    tot_cache = sum(v[2] for v in tok_by_session.values())
+
+    summary_block = (
+        "<!-- AUTO-SUMMARY-START -->\n"
+        f"This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** "
+        f"(Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all "
+        f"**{len(CO_SESSIONS)} Antigravity IDE Sessions ({overall_span}, `{len(dialogues):,}` total archived turns; "
+        f"`{_fmt_tok(tot_inp)}` input / `{_fmt_tok(tot_out)}` output / `{_fmt_tok(tot_cache)}` cache-read tokens verified from `transcript.jsonl`)**. "
+        f"Verbatim prompts, model badges, screenshots, and full AI responses are browsable in "
+        f"[`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).\n"
+        "<!-- AUTO-SUMMARY-END -->"
+    )
+
+    rows = [
+        f"## 2. Master Session Index (Sessions 1–{len(CO_SESSIONS)} + Pre-Development Prototyping)",
+        "",
+        "| Session | Date Span (MT) | Turns | Input / Output / Cache Tokens | Primary Models | Focus |",
+        "| :--- | :--- | ---: | ---: | :--- | :--- |",
+    ]
+    web_turns = turns_by_session.get('gemini-web-sessions', 0)
+    if web_turns:
+        rows.append(
+            f"| **Pre-Dev + Web PDFs** | `2026-09-22` & PDFs | {web_turns} | N/A (Web PDF export) | Gemini Web (Argon) | Initial wireframes & 10 exported domain-validation PDFs |"
+        )
+    for idx, cid in enumerate(CO_SESSIONS, 1):
+        span = format_date_span(*session_bounds[cid]) if cid in session_bounds else '—'
+        t_cnt = turns_by_session.get(cid, 0)
+        inp, outp, cache = tok_by_session.get(cid, (0, 0, 0))
+        tok_str = f"`{_fmt_tok(inp)}` / `{_fmt_tok(outp)}` / `{_fmt_tok(cache)}`" if (inp or outp or cache) else "—"
+        m_counts = sorted(models_by_session.get(cid, {}).items(), key=lambda kv: -kv[1])
+        m_str = ", ".join(f"{k} (`{v}`)" for k, v in m_counts[:3]) or "—"
+        title = SESSION_BASE_TITLES.get(cid, f"Session {idx}").split(": ", 1)[-1]
+        rows.append(f"| **Session {idx}** (`{cid[:8]}`) | `{span}` | {t_cnt} | {tok_str} | {m_str} | {title} |")
+    rows.append(
+        f"| **Total** | **`{overall_span}`** | **{len(dialogues):,}** | **`{_fmt_tok(tot_inp)}` / `{_fmt_tok(tot_out)}` / `{_fmt_tok(tot_cache)}`** | — | **Auto-synced from `transcript.jsonl` on every commit** |"
+    )
+
+    index_block = "<!-- AUTO-INDEX-START -->\n" + "\n".join(rows) + "\n<!-- AUTO-INDEX-END -->"
+
+    txt = re.sub(r"<!-- AUTO-SUMMARY-START -->.*?<!-- AUTO-SUMMARY-END -->", summary_block, txt, flags=re.S)
+    txt = re.sub(r"<!-- AUTO-INDEX-START -->.*?<!-- AUTO-INDEX-END -->", index_block, txt, flags=re.S)
+    with open(ai_log_path, 'w', encoding='utf-8') as f:
+        f.write(txt)
+    print(f"Auto-synced AI_LOG.md ({len(CO_SESSIONS)} sessions, {len(dialogues):,} turns, {_fmt_tok(tot_inp)} in / {_fmt_tok(tot_out)} out / {_fmt_tok(tot_cache)} cache tokens)")
+
+
 if __name__ == '__main__':
     main()

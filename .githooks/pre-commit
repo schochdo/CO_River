@@ -13,9 +13,9 @@ fi
 if [[ -d "${HOME}/.gemini/antigravity/brain" && -f "scripts/compile_full_ai_transcript.py" ]]; then
   echo "[pre-commit] Refreshing AI prompt archive..."
   "$PYTHON_BIN" scripts/compile_full_ai_transcript.py >/dev/null
-  if ! git diff --quiet -- web/ai_complete_prompt_archive.html 2>/dev/null; then
-    git add web/ai_complete_prompt_archive.html
-    echo "[pre-commit] Auto-staged updated web/ai_complete_prompt_archive.html"
+  if ! git diff --quiet -- web/ai_complete_prompt_archive.html AI_LOG.md 2>/dev/null; then
+    git add web/ai_complete_prompt_archive.html AI_LOG.md
+    echo "[pre-commit] Auto-staged updated web/ai_complete_prompt_archive.html & AI_LOG.md"
   fi
 fi
 
