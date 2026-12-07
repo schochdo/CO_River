@@ -6,3 +6,8 @@ cd "$ROOT_DIR"
 
 echo "[pre-push] Running full local test suite (npm test)..."
 npm test
+
+if [[ -x "./scripts/sync_to_portfolio.sh" && -d "${HOME}/Documents/Antigravity/Website" ]]; then
+  echo "[pre-push] Syncing web/ to live portfolio (schochdo.github.io)..."
+  ./scripts/sync_to_portfolio.sh
+fi
