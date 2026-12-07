@@ -3090,9 +3090,9 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
 
         let waveTransitHoverHtml = '';
         if (p.reach === 'grand_canyon' || p.reach === 'grand_canyon_lower') {
-          const pr = activeMetrics?.streamflows?.find(s => s.id === '09402500')?.flow_cfs || 8300;
-          const dc = activeMetrics?.streamflows?.find(s => s.id === '09404200')?.flow_cfs || 8300;
-          if (Math.abs(pr - dc) >= 1500) {
+          const pr = activeMetrics?.streamflows?.find(s => s.id === '09402500')?.flow_cfs;
+          const dc = activeMetrics?.streamflows?.find(s => s.id === '09404200')?.flow_cfs;
+          if (pr != null && dc != null && Math.abs(pr - dc) >= 1500) {
             waveTransitHoverHtml = `
               <div style="margin-top:4px; padding:3px 6px; background:#fef3c7; border:1px solid #fde68a; border-radius:3px; font-size:10px; color:#78350f;">
                 Active wave in transit (~32h lag between Phantom Ranch &amp; Diamond Creek)
@@ -3596,9 +3596,9 @@ function renderGeography(geo, riverNetwork, lakes, powellContours) {
 
     let waveTransitClickHtml = '';
     if (p.reach === 'grand_canyon' || p.reach === 'grand_canyon_lower') {
-      const pr = activeMetrics?.streamflows?.find(s => s.id === '09402500')?.flow_cfs || 8300;
-      const dc = activeMetrics?.streamflows?.find(s => s.id === '09404200')?.flow_cfs || 8300;
-      if (Math.abs(pr - dc) >= 1500) {
+      const pr = activeMetrics?.streamflows?.find(s => s.id === '09402500')?.flow_cfs;
+      const dc = activeMetrics?.streamflows?.find(s => s.id === '09404200')?.flow_cfs;
+      if (pr != null && dc != null && Math.abs(pr - dc) >= 1500) {
         waveTransitClickHtml = `
           <div style="margin-top:6px; padding:6px 8px; background:#fef3c7; border:1px solid #fde68a; border-radius:3px;">
             <div style="font-size:9.5px; font-weight:800; color:#b45309; text-transform:uppercase; letter-spacing:0.04em; margin-bottom:2px;">
