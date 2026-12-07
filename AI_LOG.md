@@ -3,7 +3,7 @@
 ## Project: Colorado River Basin Hydrologic Pipeline & Dashboard
 
 <!-- AUTO-SUMMARY-START -->
-This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **16 Antigravity IDE Sessions (Sep 27 – Dec 07, `1,018` total archived turns; `141.02M` input / `15.97M` output / `3331.06M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
+This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **16 Antigravity IDE Sessions (Sep 27 – Dec 07, `1,032` total archived turns; `141.45M` input / `15.98M` output / `3338.20M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
 <!-- AUTO-SUMMARY-END -->
 
 ---
@@ -42,8 +42,8 @@ flowchart LR
 | **Session 13** (`1e3faf53`) | `Nov 25–27` | 42 | `8.56M` / `559.7k` / `85.00M` | Gemini 4 Neon (Low) (`19`), Gemini 3.8 Flash (Low) (`8`), Gemini 4 Carbon (Low) (`6`) | Final Submission Cleanup, Baseline Reconciliation & Notebook Rewrite |
 | **Session 14** (`467b3a1d`) | `Dec 02–03` | 57 | `2.79M` / `104.6k` / `20.77M` | Gemini 4 Hydrogen (Low) (`37`), Gemini 4 Carbon (Medium) (`9`), Gemini 4 Neon (Medium) (`8`) | Presentation Prep, Sidebar Polish & 3D Terrain Fixes |
 | **Session 15** (`e471faf0`) | `Dec 03` | 38 | `2.84M` / `207.7k` / `45.42M` | Gemini 4 Neon (Low) (`18`), Gemini 4 Neon (XHigh) (`15`), Gemini 4 Hydrogen (Low) (`4`) | Declarative River Network Rebuild, Dam Metadata & Gage Snapping |
-| **Session 16** (`9a49a947`) | `Dec 04–07` | 27 | `1.71M` / `166.7k` / `32.42M` | Gemini 4 Neon (Low) (`16`), Claude Sonnet 5.5 (Low) (`7`), Gemini 4 Carbon (High) (`2`) | Link Lock, 4-Rule HCU Reach/Gage Audit & Flow Replay Hydrograph |
-| **Total** | **`Sep 27 – Dec 07`** | **1,018** | **`141.02M` / `15.97M` / `3331.06M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
+| **Session 16** (`9a49a947`) | `Dec 04–07` | 41 | `2.14M` / `173.8k` / `39.55M` | Gemini 4 Neon (Low) (`16`), Gemini 4 Hydrogen (Low) (`15`), Claude Sonnet 5.5 (Low) (`7`) | Link Lock, 4-Rule HCU Reach/Gage Audit & Flow Replay Hydrograph |
+| **Total** | **`Sep 27 – Dec 07`** | **1,032** | **`141.45M` / `15.98M` / `3338.20M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
 <!-- AUTO-INDEX-END -->
 
 ---

@@ -6,7 +6,11 @@
   - [ ] Manually open and confirm the remaining `15` `unconfirmed` live data-portal URLs (`5/20` confirmed so far by `DS`).
   - [ ] Decide whether to also append `#storage/` to USBR `dashboard.html` links in `web/index.html`, `web/telemetry.html`, `web/pipeline.html`, and `web/data/water_budget.json`.
 - [ ] **River Reach & Gage Tagging Rule Audit (`src/rebuild_river_network.py`, `web/app.js`, `src/audit_river_network.py`):**
-  - [ ] Replace ad-hoc gage-splitting and cross-dam gage reuse with a deterministic Hydrologic Control Unit rule system and lock confirmed reach assignments.
+  - [x] Replace ad-hoc gage-splitting and cross-dam gage reuse with a deterministic Hydrologic Control Unit rule system and lock confirmed reach assignments.
+- [ ] **Migrate USGS API (`waterservices.usgs.gov` → `api.waterdata.usgs.gov`, Deadline: Feb 22, 2027):**
+  - [ ] Register free self-service `api.data.gov` / USGS API key and add `USGS_API_KEY` to GitHub Actions Secrets (`update_data.yml`).
+  - [ ] Update Python ingestion (`src/fetch_water_data.py`, `src/fetch_replay_7d.py`, `src/fetch_replay_30d.py`, `src/fetch_historical_portal_data.py`) to OGC `continuous` / `daily` endpoints.
+  - [ ] Update browser live-refresh & popup code snippets (`web/app.js`, `web/telemetry.html`) and provenance/notebook URLs.
 
 ## Completed Pre-Submission Items
 
