@@ -468,7 +468,16 @@ RIVER_TOPOLOGY_SPEC = {
         ],
     },
     # Single-reach unimpeded tributaries & treaty canal (1 gage inside -> governs entire tributary)
-    "duchesne_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "duchesne_river", "name": "Duchesne River - Uinta Mountains to Green River (Ouray)", "reach_type": "free_flowing", "gauge_id": "09302000", "notes": "Uinta Basin tributary monitored near Randlett (USGS #09302000) entering the Green River at Ouray."}]},
+    "duchesne_river": {
+        "category": "minor_tributary",
+        "splits": [
+            ("coord", -110.38831, 40.16153, "Confluence:Strawberry"),  # Strawberry River confluence near Duchesne, UT
+        ],
+        "reaches": [
+            {"reach": "duchesne_above_strawberry", "name": "Duchesne River - Uinta Mountains to Strawberry Confluence", "reach_type": "ungaged", "gauge_id": None, "notes": "Upper Duchesne River headwaters from the Uinta Mountains to the Strawberry River confluence (decoupled from post-Strawberry Randlett flows)."},
+            {"reach": "duchesne_river", "name": "Duchesne River - Strawberry Confluence past Randlett to Green River (Ouray)", "reach_type": "free_flowing", "gauge_id": "09302000", "notes": "Uinta Basin tributary below the Strawberry confluence monitored near Randlett (USGS #09302000) entering the Green River at Ouray."},
+        ],
+    },
     "price_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "price_river", "name": "Price River - Wasatch Plateau to Green River", "reach_type": "free_flowing", "gauge_id": "09314500", "notes": "Price River monitored at Woodside (USGS #09314500) entering the Green River below Gray Canyon."}]},
     "little_snake_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "little_snake_river", "name": "Little Snake River - Sierra Madre to Yampa Confluence", "reach_type": "free_flowing", "gauge_id": "09260000", "notes": "Major northern tributary of the Yampa River monitored near Lily (USGS #09260000)."}]},
     "san_rafael_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "san_rafael_river", "name": "San Rafael River - San Rafael Swell to Green River", "reach_type": "free_flowing", "gauge_id": "09328500", "notes": "San Rafael Swell tributary monitored near Green River, UT (USGS #09328500)."}]},
@@ -480,7 +489,16 @@ RIVER_TOPOLOGY_SPEC = {
     "kanab_creek": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "kanab_creek", "name": "Kanab Creek - Kanab Plateau to Grand Canyon", "reach_type": "free_flowing", "gauge_id": "09403850", "notes": "Grand Canyon North Rim tributary monitored above the mouth near Supai (USGS #09403850)."}]},
     "havasu_creek": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "havasu_creek", "name": "Havasu Creek - Supai to Grand Canyon", "reach_type": "free_flowing", "gauge_id": "09404115", "notes": "Travertine spring-fed Grand Canyon tributary monitored above the mouth near Supai (USGS #09404115)."}]},
     "san_pedro_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "san_pedro_river", "name": "San Pedro River - Sierra Vista to Gila Confluence (Winkelman)", "reach_type": "free_flowing", "gauge_id": "09471000", "notes": "Free-flowing desert river monitored at Charleston (USGS #09471000) joining the Gila River at Winkelman."}]},
-    "eagle_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "eagle_river", "name": "Eagle River - Vail & Gypsum to Colorado River (Dotsero)", "reach_type": "free_flowing", "gauge_id": "09070000", "notes": "Free-flowing Sawatch/Gore Range tributary monitored below Gypsum (USGS #09070000) joining the Colorado at Dotsero."}]},
+    "eagle_river": {
+        "category": "minor_tributary",
+        "splits": [
+            ("coord", -106.37863, 39.50735, "Confluence:Homestake"),  # Homestake Creek confluence near Red Cliff, CO
+        ],
+        "reaches": [
+            {"reach": "eagle_above_homestake", "name": "Eagle River - Tennessee Pass Headwaters to Homestake Confluence", "reach_type": "ungaged", "gauge_id": None, "notes": "Upper Eagle River headwaters from Tennessee Pass to the Homestake Creek confluence near Red Cliff (decoupled from downstream Gypsum flows)."},
+            {"reach": "eagle_river", "name": "Eagle River - Homestake Confluence past Vail & Gypsum to Colorado River (Dotsero)", "reach_type": "free_flowing", "gauge_id": "09070000", "notes": "Free-flowing Sawatch/Gore Range tributary below Homestake Creek monitored below Gypsum (USGS #09070000) joining the Colorado at Dotsero."},
+        ],
+    },
     "homestake_creek": {
         "category": "minor_tributary",
         "splits": [

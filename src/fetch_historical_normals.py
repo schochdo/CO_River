@@ -36,6 +36,8 @@ GAUGE_SITES = [
     "09261000",  # Green River near Jensen, UT (below Yampa)
     "09307000",  # Green River near Ouray, UT
     "09302000",  # Duchesne River near Randlett
+    "09285900",  # Strawberry River at Pinnacles near Fruitland, UT
+    "09288180",  # Strawberry River near Duchesne, UT
     "09306500",  # White River near Watson
     "09314500",  # Price River at Woodside, UT
     "09315000",  # Green River at Green River, UT
