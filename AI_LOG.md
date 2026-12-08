@@ -3,7 +3,7 @@
 ## Project: Colorado River Basin Hydrologic Pipeline & Dashboard
 
 <!-- AUTO-SUMMARY-START -->
-This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **16 Antigravity IDE Sessions (Sep 27 – Dec 07, `1,032` total archived turns; `141.45M` input / `15.98M` output / `3338.20M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
+This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **18 Antigravity IDE Sessions (Sep 27 – Dec 08, `1,050` total archived turns; `142.71M` input / `16.08M` output / `3352.36M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
 <!-- AUTO-SUMMARY-END -->
 
 ---
@@ -22,7 +22,7 @@ flowchart LR
 ---
 
 <!-- AUTO-INDEX-START -->
-## 2. Master Session Index (Sessions 1–16 + Pre-Development Prototyping)
+## 2. Master Session Index (Sessions 1–18 + Pre-Development Prototyping)
 
 | Session | Date Span (MT) | Turns | Input / Output / Cache Tokens | Primary Models | Focus |
 | :--- | :--- | ---: | ---: | :--- | :--- |
@@ -42,8 +42,10 @@ flowchart LR
 | **Session 13** (`1e3faf53`) | `Nov 25–27` | 42 | `8.56M` / `559.7k` / `85.00M` | Gemini 4 Neon (Low) (`19`), Gemini 3.8 Flash (Low) (`8`), Gemini 4 Carbon (Low) (`6`) | Final Submission Cleanup, Baseline Reconciliation & Notebook Rewrite |
 | **Session 14** (`467b3a1d`) | `Dec 02–03` | 57 | `2.79M` / `104.6k` / `20.77M` | Gemini 4 Hydrogen (Low) (`37`), Gemini 4 Carbon (Medium) (`9`), Gemini 4 Neon (Medium) (`8`) | Presentation Prep, Sidebar Polish & 3D Terrain Fixes |
 | **Session 15** (`e471faf0`) | `Dec 03` | 38 | `2.84M` / `207.7k` / `45.42M` | Gemini 4 Neon (Low) (`18`), Gemini 4 Neon (XHigh) (`15`), Gemini 4 Hydrogen (Low) (`4`) | Declarative River Network Rebuild, Dam Metadata & Gage Snapping |
-| **Session 16** (`9a49a947`) | `Dec 04–07` | 41 | `2.14M` / `173.8k` / `39.55M` | Gemini 4 Neon (Low) (`16`), Gemini 4 Hydrogen (Low) (`15`), Claude Sonnet 5.5 (Low) (`7`) | Link Lock, 4-Rule HCU Reach/Gage Audit & Flow Replay Hydrograph |
-| **Total** | **`Sep 27 – Dec 07`** | **1,032** | **`141.45M` / `15.98M` / `3338.20M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
+| **Session 16** (`9a49a947`) | `Dec 04–07` | 41 | `2.14M` / `174.0k` / `40.31M` | Gemini 4 Neon (Low) (`16`), Gemini 4 Hydrogen (Low) (`15`), Claude Sonnet 5.5 (Low) (`7`) | Link Lock, 4-Rule HCU Reach/Gage Audit & Flow Replay Hydrograph |
+| **Session 17** (`b5dd3455`) | `Dec 07` | 8 | `91.2k` / `5.1k` / `683.7k` | Gemini 4 Hydrogen (Low) (`8`) | Development Session |
+| **Session 18** (`53eb1ef6`) | `Dec 08` | 10 | `1.16M` / `100.1k` / `12.72M` | Gemini 4 Neon (Medium) (`8`), Gemini 4 Neon (High) (`2`) | Development Session |
+| **Total** | **`Sep 27 – Dec 08`** | **1,050** | **`142.71M` / `16.08M` / `3352.36M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
 <!-- AUTO-INDEX-END -->
 
 ---
@@ -55,6 +57,8 @@ flowchart LR
 
 | Date & Sprint Window | Model Used | Task / Prompt Scope | Outcome, Commits & Human Verification |
 | :--- | :--- | :--- | :--- |
+| **2026-12-08**<br>`02:06 – 02:16 MST` | Gemini 4 Neon (High) | Modularize `src/fetch_water_data.py` & `web/app.js`; backfill lake shoreline metadata & deploy | Split `src/fetch_water_data.py` (`1,640 → 224` lines) into `src/water_data/` (`stations_config.py`, `providers.py`, `validation.py`, `sqlite_sync.py`) and updated `scripts/sync_to_portfolio.sh`. Split `web/app.js` (`6,821 → 263` lines) into 8 classic modules under `web/js/` (`state.js`, `apiSpecs.js`, `portalLinks.js`, `liveTelemetry.js`, `mapLayers.js`, `metricsAndPopups.js`, `sidebarTray.js`, `controls.js`), updating `web/map.html`, `web/map_embed.html`, `scripts/check_link_lock.py`, and `scripts/audit_links.py`. Backfilled geodesic `AREASQKM` (`10` lakes, `Strawberry Reservoir` `65.63 sq km`) and `GNIS_NAME` (`3` lakes) in `web/data/lakes.geojson` and guarded empty `()` hover tooltips in `web/js/mapLayers.js`. Verified via `src/fetch_water_data.py`, `node --check`, `npm test`, headless Chrome CDP on `web/map.html`, and git commit + push (`origin/main` + portfolio sync). |
+| **2026-12-08**<br>`01:13 – 01:39 MST` | Gemini 4 Neon (Medium) | Audit orphan reservoirs & missing basin infrastructure; add Strawberry River, Homestake Creek, 6 Upper Basin trans-basin tunnels, and high-res satellite hydro lines | Connected Soldier Creek Dam (`32.37 → 0.16 km`), Starvation Dam (`2.96 → 0.26 km`), and Homestake Dam (`13.89 → 0.00 km`) via NHD Layer 6 spines; removed stray Grand Mesa `Green Mountain Reservoir` polygon (`35 → 34` lakes); added `HOMTUNCO` & `TWITUNCO` (live CDSS), `SYARTUNUT`, `DUCHTUNUT`, `AZOTUNNM`, and `CHEYTUNWY` tunnels (`14` conduits total, all 4 Upper Basin states covered) plus USGS `#09285900` & `#09288180`; upgraded all 36 river spines (`27,312 → 89,902` vertices) and replaced fuzzy cyan river glow with crisp dark casing (`tolerance: 0.08`). Verified via `fetch_water_data.py`, `rebuild_river_network.py` (`117` reaches, `0` orphans), `data_smoke_test.py`, and `npm test` (`9 pages × 2 viewports` passed). |
 | **2026-12-07**<br>`00:20 MST` | Gemini 4 Neon (Low) | Auto-discover new `CO_River` sessions in `scripts/compile_full_ai_transcript.py` | Added Sessions 15 (`e471faf0`) and 16 (`9a49a947`) and `discover_new_co_sessions()` so future sessions auto-compile on commit without manual UUID edits. |
 | **2026-12-07**<br>`00:16 MST` | Gemini 4 Neon (Low) | Remove redundant red reservoir dots (`web/app.js`, `web/map.html`, `web/map_embed.html`) | Removed red reservoir station dots and `#legend-item-station-reservoirs` legend item; clicking/hovering `lakes-fill` reservoir polygons natively displays full storage, elevation, capacity, and portal popups. Verified via `npm test` + auto-sync push. |
 | **2026-12-06**<br>`23:52 MST` | Gemini 4 Neon (Low) | Wire `sync_to_portfolio.sh` into `.githooks/pre-push` | Added automatic `schochdo.github.io` portfolio sync after `npm test` in `.githooks/pre-push` so every `git push` updates both `CO_River` and the live GitHub Pages site. |

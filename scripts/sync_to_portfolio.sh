@@ -16,6 +16,7 @@ if [ -d "$PORTFOLIO_DIR" ]; then
   cp data/colorado_river_basin.db "$PORTFOLIO_DIR/data/colorado_river_basin.db"
   cp scripts/export_sqlite_to_json.py "$PORTFOLIO_DIR/scripts/export_sqlite_to_json.py"
   cp src/fetch_water_data.py "$PORTFOLIO_DIR/scripts/fetch_colorado_river.py"
+  rsync -av --delete --exclude='__pycache__' src/water_data/ "$PORTFOLIO_DIR/scripts/water_data/"
   cp src/fetch_replay_7d.py "$PORTFOLIO_DIR/scripts/fetch_replay_7d.py"
   cp src/fetch_replay_30d.py "$PORTFOLIO_DIR/scripts/fetch_replay_30d.py"
   (cd "$PORTFOLIO_DIR" && "$PY" scripts/export_sqlite_to_json.py)

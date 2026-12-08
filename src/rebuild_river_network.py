@@ -481,6 +481,30 @@ RIVER_TOPOLOGY_SPEC = {
     "havasu_creek": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "havasu_creek", "name": "Havasu Creek - Supai to Grand Canyon", "reach_type": "free_flowing", "gauge_id": "09404115", "notes": "Travertine spring-fed Grand Canyon tributary monitored above the mouth near Supai (USGS #09404115)."}]},
     "san_pedro_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "san_pedro_river", "name": "San Pedro River - Sierra Vista to Gila Confluence (Winkelman)", "reach_type": "free_flowing", "gauge_id": "09471000", "notes": "Free-flowing desert river monitored at Charleston (USGS #09471000) joining the Gila River at Winkelman."}]},
     "eagle_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "eagle_river", "name": "Eagle River - Vail & Gypsum to Colorado River (Dotsero)", "reach_type": "free_flowing", "gauge_id": "09070000", "notes": "Free-flowing Sawatch/Gore Range tributary monitored below Gypsum (USGS #09070000) joining the Colorado at Dotsero."}]},
+    "homestake_creek": {
+        "category": "minor_tributary",
+        "splits": [
+            ("dam", "Homestake Dam"),
+        ],
+        "reaches": [
+            {"reach": "homestake_reservoir_submerged", "name": "Homestake Reservoir Submerged Channel", "reach_type": "submerged_path", "gauge_id": None, "notes": "Impounded alpine storage pool of Homestake Reservoir feeding the Homestake Tunnel trans-mountain export to Aurora and Colorado Springs."},
+            {"reach": "homestake_creek_below_dam", "name": "Homestake Creek - Homestake Dam to Eagle River Confluence", "reach_type": "ungaged", "gauge_id": None, "notes": "Homestake Creek below Homestake Dam to the Eagle River near Red Cliff (USGS #09064000 at Gold Park is winter ice-affected/seasonal)."},
+        ],
+    },
+    "strawberry_river": {
+        "category": "minor_tributary",
+        "splits": [
+            ("dam", "Soldier Creek Dam"),
+            ("midpoint", "09285900", "09288180"),
+            ("dam", "Starvation Dam"),
+        ],
+        "reaches": [
+            {"reach": "strawberry_above_soldier_creek", "name": "Strawberry River - Headwaters & Strawberry Reservoir to Soldier Creek Dam", "reach_type": "ungaged", "gauge_id": None, "notes": "Uinta Basin headwaters impounded by Strawberry Reservoir (Soldier Creek Dam), primary storage hub for Central Utah Project trans-basin exports to the Wasatch Front."},
+            {"reach": "strawberry_pinnacles", "name": "Strawberry River - Soldier Creek Dam past Pinnacles (Fruitland)", "reach_type": "dam_regulated", "gauge_id": "09285900", "notes": "Regulated releases below Soldier Creek Dam monitored at Pinnacles near Fruitland (USGS #09285900)."},
+            {"reach": "strawberry_near_duchesne", "name": "Strawberry River - Fruitland to Starvation Dam", "reach_type": "free_flowing", "gauge_id": "09288180", "notes": "Lower Strawberry River corridor monitored near Duchesne (USGS #09288180) entering Starvation Reservoir."},
+            {"reach": "strawberry_below_starvation", "name": "Strawberry River - Starvation Dam to Duchesne River Confluence", "reach_type": "ungaged", "gauge_id": None, "notes": "Short release reach below Starvation Dam to the Duchesne River confluence (decoupled from pre-dam inflow)."},
+        ],
+    },
     "fraser_river": {"category": "minor_tributary", "splits": [], "reaches": [{"reach": "fraser_river", "name": "Fraser River - Berthoud Pass & Winter Park to Windy Gap", "reach_type": "free_flowing", "gauge_id": "09033300", "notes": "Moffat Tunnel donor watershed monitored below Crooked Creek at Tabernash (USGS #09033300)."}]},
     "canal_alimentador": {"category": "major_tributary", "splits": [], "reaches": [{"reach": "div_canal_alimentador_central", "name": "Canal Alimentador Central (Mexicali Valley — 1944 Treaty)", "reach_type": "canal", "gauge_id": "09522000", "notes": "Primary Mexican diversion canal off Morelos Dam conveying Mexico's 1.5 MAF/yr allocation under the 1944 Water Treaty."}]},
 }

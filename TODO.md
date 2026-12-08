@@ -26,6 +26,6 @@
 
 ## Post-Class Portfolio Backlog (Deferred After Submission)
 
-- [ ] **Modularize Frontend Scripts (`web/app.js`, `web/dashboard.js`):** Split `web/app.js` (`6,879` lines) into focused ES modules for map layers, popups, camera flight, and tray state.
+- [ ] **Modularize Frontend Scripts (`web/app.js`, `web/dashboard.js`):** `web/app.js` split into 8 focused modules under `web/js/` + `web/app.js` entrypoint (`web/dashboard.js` remaining if ever needed).
 - [ ] **Audit Ingestion Scripts for Defensive Fallbacks (`src/`, `scripts/`):** Sweep helper scripts for defensive `.get(..., 0)` defaults or broad `except:` clauses so upstream schema changes fail loudly.
 - [ ] **Full USBR Threshold Document Cross-Check:** Re-verify every elevation benchmark across Mead, Powell, and Upper CRSP reservoirs against post-2026 NEPA Record of Decision updates.

@@ -40,7 +40,7 @@ import sys
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-APP_JS = os.path.join(ROOT, "web", "app.js")
+APP_JS = os.path.join(ROOT, "web", "js", "portalLinks.js")
 REGISTRY = os.path.join(ROOT, "data", "verified_links.csv")
 FIELDS = ["url", "status", "confirmed_by", "confirmed_on", "page_title_seen", "title_seen_on", "used_by", "notes"]
 TABLES = ("exactResUrls", "damUrls")

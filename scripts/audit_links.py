@@ -67,7 +67,7 @@ def collect_links() -> tuple[dict[str, set[str]], list[str]]:
             policy_errors.append(f"[RATE-LIMITED CDWR API LINK] {u} (from {src})")
 
     # 1. Static HTML hrefs and JS portal URL literals
-    for path in sorted(glob.glob(os.path.join(WEB_DIR, "*.html")) + glob.glob(os.path.join(WEB_DIR, "*.js"))):
+    for path in sorted(glob.glob(os.path.join(WEB_DIR, "*.html")) + glob.glob(os.path.join(WEB_DIR, "*.js")) + glob.glob(os.path.join(WEB_DIR, "js", "*.js"))):
         base = os.path.basename(path)
         if base == "ai_complete_prompt_archive.html":
             continue
