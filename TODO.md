@@ -2,17 +2,20 @@
 
 ## Active Work Items
 
-- [ ] **Confirm Remaining Dam & Station Portal Links (`data/verified_links.csv`, `scripts/check_link_lock.py`):**
-  - [ ] Manually open and confirm the remaining `15` `unconfirmed` live data-portal URLs (`5/20` confirmed so far by `DS`).
-  - [ ] Decide whether to also append `#storage/` to USBR `dashboard.html` links in `web/index.html`, `web/telemetry.html`, `web/pipeline.html`, and `web/data/water_budget.json`.
-- [ ] **River Reach & Gage Tagging Rule Audit (`src/rebuild_river_network.py`, `web/app.js`, `src/audit_river_network.py`):**
-  - [x] Replace ad-hoc gage-splitting and cross-dam gage reuse with a deterministic Hydrologic Control Unit rule system and lock confirmed reach assignments.
 - [ ] **Migrate USGS API (`waterservices.usgs.gov` → `api.waterdata.usgs.gov`, Deadline: Feb 22, 2027):**
   - [ ] Register free self-service `api.data.gov` / USGS API key and add `USGS_API_KEY` to GitHub Actions Secrets (`update_data.yml`).
-  - [ ] Update Python ingestion (`src/fetch_water_data.py`, `src/fetch_replay_7d.py`, `src/fetch_replay_30d.py`, `src/fetch_historical_portal_data.py`) to OGC `continuous` / `daily` endpoints.
-  - [ ] Update browser live-refresh & popup code snippets (`web/app.js`, `web/telemetry.html`) and provenance/notebook URLs.
+  - [ ] Update Python ingestion (`src/water_data/providers.py`, `src/fetch_replay_7d.py`, `src/fetch_replay_30d.py`, `src/fetch_historical_portal_data.py`, plus offline helpers `src/compute_rbi_and_sentinels.py` & `scripts/download_raw_sources.py`) to OGC `continuous` / `daily` endpoints.
+  - [ ] Update browser live-refresh & popup code snippets (`web/js/liveTelemetry.js`, `web/js/apiSpecs.js`, `web/telemetry.html`) and provenance/notebook URLs (`scripts/audit_links.py` regex).
 
 ## Completed Pre-Submission Items
+
+- [x] **Confirm Remaining Dam & Station Portal Links (`data/verified_links.csv`, `scripts/check_link_lock.py`):**
+  - [x] Manually opened and confirmed all `20/20` unique live data-portal URLs (`confirmed_by: DS`; `0` unconfirmed remaining).
+  - [x] Append `#storage/` to remaining USBR `dashboard.html` links across `web/index.html`, `web/data_sources.html`, `web/telemetry.html`, `web/pipeline.html`, `scripts/build_database.py`, `scripts/audit_links.py`, `data/colorado_river_basin.db`, and `web/data/water_budget.json`.
+
+- [x] **River Reach & Gage Tagging Rule Audit (`src/rebuild_river_network.py`, `web/js/liveTelemetry.js`, `src/audit_river_network.py`):**
+  - [x] Replace ad-hoc gage-splitting and cross-dam gage reuse with a deterministic Hydrologic Control Unit rule system and lock confirmed reach assignments (`119` reaches).
+  - [x] Modernize `src/audit_river_network.py` and regenerate `qa_reach_audit.csv` for the `119`-reach HCU schema (`0` hard integrity failures, `0` orphaned streamflows).
 
 - [x] **Data & Hydrologic Smoke Test (`scripts/data_smoke_test.py` & `npm test`):**
   - [x] Assert post-1963 `supply_maf` and `lees_ferry_release_maf` divergence (`std > 1.0 MAF`).

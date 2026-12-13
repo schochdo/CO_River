@@ -32,7 +32,7 @@ jobs:
 
       - name: JS Syntax Check
         run: |
-          for f in web/*.js; do
+          for f in web/*.js web/js/*.js; do
             node --check "$f"
           done
 

@@ -91,7 +91,7 @@ def collect_links() -> tuple[dict[str, set[str]], list[str]]:
             m_cdwr = re.match(r"^https://dwr\.state\.co\.us/Rest/GET/api/v2/telemetrystations/[^?]+\?.*abbrev=([A-Z0-9]+)", ou, re.I)
             m_usgs = re.match(r"^https://waterservices\.usgs\.gov/nwis/(dv|iv)/\?.*format=json.*sites=(\d{8})", ou, re.I)
             if m_usbr:
-                add(f"{m_usbr.group(1)}/dashboard.html", f"prov:{sid}:primary")
+                add(f"{m_usbr.group(1)}/dashboard.html#storage/", f"prov:{sid}:primary")
                 add(ou, f"prov:{sid}:download")
             elif m_cdwr:
                 ab = m_cdwr.group(1).upper()

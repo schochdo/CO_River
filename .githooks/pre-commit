@@ -21,7 +21,7 @@ fi
 
 # 2. Fast JS syntax check across all frontend scripts
 echo "[pre-commit] Checking JS syntax..."
-for f in web/*.js; do
+for f in web/*.js web/js/*.js; do
   node --check "$f"
 done
 

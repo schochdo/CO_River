@@ -3,7 +3,7 @@
 ## Project: Colorado River Basin Hydrologic Pipeline & Dashboard
 
 <!-- AUTO-SUMMARY-START -->
-This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **18 Antigravity IDE Sessions (Sep 27 – Dec 08, `1,052` total archived turns; `144.36M` input / `16.14M` output / `3368.28M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
+This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **19 Antigravity IDE Sessions (Sep 27 – Dec 13, `1,057` total archived turns; `145.21M` input / `16.19M` output / `3374.22M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
 <!-- AUTO-SUMMARY-END -->
 
 ---
@@ -22,7 +22,7 @@ flowchart LR
 ---
 
 <!-- AUTO-INDEX-START -->
-## 2. Master Session Index (Sessions 1–18 + Pre-Development Prototyping)
+## 2. Master Session Index (Sessions 1–19 + Pre-Development Prototyping)
 
 | Session | Date Span (MT) | Turns | Input / Output / Cache Tokens | Primary Models | Focus |
 | :--- | :--- | ---: | ---: | :--- | :--- |
@@ -44,8 +44,9 @@ flowchart LR
 | **Session 15** (`e471faf0`) | `Dec 03` | 38 | `2.84M` / `207.7k` / `45.42M` | Gemini 4 Neon (Low) (`18`), Gemini 4 Neon (XHigh) (`15`), Gemini 4 Hydrogen (Low) (`4`) | Declarative River Network Rebuild, Dam Metadata & Gage Snapping |
 | **Session 16** (`9a49a947`) | `Dec 04–07` | 41 | `2.14M` / `174.0k` / `40.31M` | Gemini 4 Neon (Low) (`16`), Gemini 4 Hydrogen (Low) (`15`), Claude Sonnet 5.5 (Low) (`7`) | Link Lock, 4-Rule HCU Reach/Gage Audit & Flow Replay Hydrograph |
 | **Session 17** (`b5dd3455`) | `Dec 07` | 8 | `91.2k` / `5.1k` / `683.7k` | Gemini 4 Hydrogen (Low) (`8`) | Development Session |
-| **Session 18** (`53eb1ef6`) | `Dec 08` | 12 | `2.81M` / `157.1k` / `28.63M` | Gemini 4 Neon (Medium) (`8`), Gemini 4 Neon (High) (`4`) | Development Session |
-| **Total** | **`Sep 27 – Dec 08`** | **1,052** | **`144.36M` / `16.14M` / `3368.28M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
+| **Session 18** (`53eb1ef6`) | `Dec 08` | 12 | `2.82M` / `159.2k` / `29.78M` | Gemini 4 Neon (Medium) (`8`), Gemini 4 Neon (High) (`4`) | Development Session |
+| **Session 19** (`3ad2a5ac`) | `Dec 08–13` | 5 | `844.3k` / `43.6k` / `4.80M` | Gemini 4 Neon (High) (`2`), Gemini 4 Hydrogen (Medium) (`2`), Claude Sonnet 5.5 (Low) (`1`) | Development Session |
+| **Total** | **`Sep 27 – Dec 13`** | **1,057** | **`145.21M` / `16.19M` / `3374.22M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
 <!-- AUTO-INDEX-END -->
 
 ---
@@ -57,6 +58,7 @@ flowchart LR
 
 | Date & Sprint Window | Model Used | Task / Prompt Scope | Outcome, Commits & Human Verification |
 | :--- | :--- | :--- | :--- |
+| **2026-12-08**<br>`14:30 – 14:45 MST` | Gemini 4 Neon (High) | Execute low-risk TODO & CI cleanup items (`web/js/*.js` syntax gate, `#storage/` USBR link parity, `audit_river_network.py` HCU rewrite) | Extended `node --check` in `.githooks/pre-commit` & `.github/workflows/ci.yml` to `web/*.js web/js/*.js`; appended `#storage/` to all remaining USBR `dashboard.html` links (`web/index.html`, `web/data_sources.html`, `web/telemetry.html`, `web/pipeline.html`, `scripts/build_database.py`, `scripts/audit_links.py`, SQLite `water_budget_nodes`, and `web/data/water_budget.json`); rewrote `src/audit_river_network.py` for the 119-reach HCU schema and regenerated `qa_reach_audit.csv` (`0` hard failures, `0` orphaned streamflows); updated `TODO.md` paths. All `20/20` portal URLs in `data/verified_links.csv` subsequently confirmed by `DS` (`0` unconfirmed remaining). Verified via `node --check`, `.venv` & system `python3 src/audit_river_network.py`, `npm test`, `check_link_lock.py`, and `scripts/release_check.sh`. |
 | **2026-12-08**<br>`02:41 – 02:50 MST` | Gemini 4 Neon (High) | Audit & update confluence splits, mass-balance cards, browser telemetry, and replay coverage for newly added data | Split `duchesne_river` & `eagle_river` at Strawberry & Homestake confluences (`119` reaches, `81` direct gages, `16` ungaged, `0` orphans; kept downstream `flow_formula` intact to prevent double-counting); added `09285900`/`09288180` to browser `fetchLiveUSGS()`, added `gila_river` San Pedro confluence mass-balance card, and clarified `6 Live CO Tunnels` sidebar label; synced `fetch_historical_normals.py` and expanded `fetch_replay_7d.py` (`74` stations) & `fetch_replay_30d.py` (`76` stations). Verified via `rebuild_river_network.py`, `node --check`, `npm test` (`9 pages × 2 viewports` passed), and `origin/main` push + CI. |
 | **2026-12-08**<br>`02:17 – 02:23 MST` | Gemini 4 Neon (High) | Sweep incomplete dam/conduit metadata & UI tooltips; verify live link audit and GitHub Actions CI | Backfilled `era`, `tier`, `legal_priority`, `historical_note` on `11` dams and `capacity_cfs` on `CRA` & `All-American Canal` (`39/39` dams & `14/14` conduits complete); updated unmonitored non-CO tunnels to show `Design Capacity` instead of `0.0 cfs (Closed)` / `CDSS #`, added operator-aware dam badges, and guarded empty `()` in `metricsAndPopups.js`. Verified live `audit_links.py` (`105/105` HTTP 200), `node --check`, `npm test` (`9 pages × 2 viewports` passed), and GitHub Actions CI runs on `CO_River` & `schochdo.github.io`. |
 | **2026-12-08**<br>`02:06 – 02:16 MST` | Gemini 4 Neon (High) | Modularize `src/fetch_water_data.py` & `web/app.js`; backfill lake shoreline metadata & deploy | Split `src/fetch_water_data.py` (`1,640 → 224` lines) into `src/water_data/` (`stations_config.py`, `providers.py`, `validation.py`, `sqlite_sync.py`) and updated `scripts/sync_to_portfolio.sh`. Split `web/app.js` (`6,821 → 263` lines) into 8 classic modules under `web/js/` (`state.js`, `apiSpecs.js`, `portalLinks.js`, `liveTelemetry.js`, `mapLayers.js`, `metricsAndPopups.js`, `sidebarTray.js`, `controls.js`), updating `web/map.html`, `web/map_embed.html`, `scripts/check_link_lock.py`, and `scripts/audit_links.py`. Backfilled geodesic `AREASQKM` (`10` lakes, `Strawberry Reservoir` `65.63 sq km`) and `GNIS_NAME` (`3` lakes) in `web/data/lakes.geojson` and guarded empty `()` hover tooltips in `web/js/mapLayers.js`. Verified via `src/fetch_water_data.py`, `node --check`, `npm test`, headless Chrome CDP on `web/map.html`, and git commit + push (`origin/main` + portfolio sync). |
