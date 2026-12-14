@@ -34,3 +34,8 @@ These rules are permanent constraints to prevent generic AI UI patterns, unneces
   2. `AI_LOG.md` under the `## Session Log` table (`| Date | Model Used | Task / Prompt Scope | Outcome & Human Verification |`).
 - **No Silent Completes:** Never conclude a work session or feature milestone without updating the changelog and documenting the verification steps performed.
 
+## 6. Context & Token Hygiene
+- **Start with `REPO_MAP.md`:** Consult `REPO_MAP.md` first instead of running broad `find` or repo-wide `grep` scans.
+- **Never Dump Mega-Files into Context:** Never read or grep `web/ai_complete_prompt_archive.html`, `archive/`, `data/raw/`, `web/vendor/`, or full `web/data/*.geojson` files. Inspect JSON/GeoJSON via targeted `python3 -c` one-liners, and read only the top `~30–60` lines of `CHANGELOG.md` and `AI_LOG.md` when appending log entries.
+- **Keep Tool Output Compact:** Use `--quiet` on `src/fetch_water_data.py` when full 81-station tables are not needed.
+

@@ -9,17 +9,10 @@ if [[ -x ".venv/bin/python3" ]]; then
   PYTHON_BIN=".venv/bin/python3"
 fi
 
-# 1. Auto-refresh AI prompt & dialogue archive if local Antigravity brain logs exist
-if [[ -d "${HOME}/.gemini/antigravity/brain" && -f "scripts/compile_full_ai_transcript.py" ]]; then
-  echo "[pre-commit] Refreshing AI prompt archive..."
-  "$PYTHON_BIN" scripts/compile_full_ai_transcript.py >/dev/null
-  if ! git diff --quiet -- web/ai_complete_prompt_archive.html AI_LOG.md 2>/dev/null; then
-    git add web/ai_complete_prompt_archive.html AI_LOG.md
-    echo "[pre-commit] Auto-staged updated web/ai_complete_prompt_archive.html & AI_LOG.md"
-  fi
-fi
+# Note: Recompiling the 8.6 MB AI prompt archive (scripts/compile_full_ai_transcript.py)
+# is intentionally omitted from per-commit hooks to avoid churn; run ./scripts/release_check.sh before releases.
 
-# 2. Fast JS syntax check across all frontend scripts
+# 1. Fast JS syntax check across all frontend scripts
 echo "[pre-commit] Checking JS syntax..."
 for f in web/*.js web/js/*.js; do
   node --check "$f"

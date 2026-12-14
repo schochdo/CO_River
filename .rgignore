@@ -1,0 +1,28 @@
+# Exclude generated, archived, and binary/minified mega-files from default text search (rg)
+# Note: does NOT affect git tracking or CI; keeps agent grep outputs compact.
+
+# Compiled AI transcript & staged audit media (8.6 MB + 243 files)
+web/ai_complete_prompt_archive.html
+web/audit_assets/
+
+# Exported notebook HTML (base64 PNGs) & vendored minified libs
+web/notebooks/*.html
+web/vendor/
+
+# Large minified GeoJSON/JSON data artifacts (inspect with python3 -c, not grep)
+web/data/*.geojson
+web/data/river_network.json
+web/data/portal_historical.json
+web/data/historical_normals.json
+web/data/replay_7d.json
+web/data/replay_30d.json
+data/river_spines.geojson
+data/raw/
+
+# Historical archives, mockups, screenshots & generated QA CSVs
+archive/
+mockups/
+Screenshots/
+qa_reach_audit.csv
+CHANGELOG.md
+AI_LOG.md

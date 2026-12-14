@@ -104,6 +104,11 @@ def run_audit() -> int:
     date_key = _resolve_date_key(lm)
     normals_sites = hn.get("sites", hn)
     metrics_by_id = _build_metrics_index(lm)
+    geo_by_gage_id = {
+        str(f["properties"]["gauge_id"]): f["properties"].get("flow_cfs")
+        for f in rn_geo.get("features", [])
+        if f.get("properties", {}).get("gauge_id")
+    }
 
     json_by_reach = {
         f["properties"]["reach"]: f["properties"]
@@ -139,7 +144,8 @@ def run_audit() -> int:
         mode = props.get("attribution_mode", "")
         gid = props.get("gauge_id")
         formula = props.get("flow_formula")
-        live_cfs = props.get("flow_cfs")
+        geo_cfs = props.get("flow_cfs")
+        live_cfs = geo_cfs
         length_mi = _compute_length_miles(feat)
 
         mode_counts[mode] = mode_counts.get(mode, 0) + 1
@@ -179,11 +185,13 @@ def run_audit() -> int:
                 else:
                     all_norms_valid = False
 
-            # 4. Mass-balance formula consistency
+            # 4. Mass-balance formula consistency (compare snapshot against snapshot, export live_cfs from latest_metrics)
             if all_terms_valid:
-                expected_cfs = max(0.0, round(calc_sum, 1))
-                if live_cfs is None or abs(float(live_cfs) - expected_cfs) > 0.2:
-                    flags.append("FORMULA_MISMATCH")
+                live_cfs = max(0.0, round(calc_sum, 1))
+                if all(str(sid) in geo_by_gage_id and geo_by_gage_id[str(sid)] is not None for _, sid in formula):
+                    expected_geo = max(0.0, round(sum(float(sign) * float(geo_by_gage_id[str(sid)]) for sign, sid in formula), 1))
+                    if geo_cfs is None or abs(float(geo_cfs) - expected_geo) > 0.2:
+                        flags.append("FORMULA_MISMATCH")
             normal_cfs = round(calc_norm, 1) if all_terms_valid and all_norms_valid and calc_norm > 0 else None
         else:
             if not gid:
@@ -197,6 +205,8 @@ def run_audit() -> int:
                 st = metrics_by_id.get(gid_str)
                 if not st or st.get("flow_cfs") is None:
                     flags.append("UNRESOLVED_GAGE")
+                else:
+                    live_cfs = st["flow_cfs"]
 
         # 3. Long non-submerged mainstem warning (informational)
         if category == "mainstem" and rtype != "submerged_path" and length_mi > 120.0:

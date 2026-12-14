@@ -6,17 +6,17 @@ cd "$DIR"
 
 echo "1. Fetching freshest hydrologic telemetry snapshot..."
 PY="$([ -x "$DIR/.venv/bin/python" ] && echo "$DIR/.venv/bin/python" || echo python3)"
-"$PY" src/fetch_water_data.py
+"$PY" src/fetch_water_data.py --quiet
 
 PORTFOLIO_DIR="$HOME/Documents/Antigravity/Website"
 if [ -d "$PORTFOLIO_DIR" ]; then
   echo "2. Syncing web assets, SQLite SSOT & exporter to portfolio website..."
   mkdir -p "$PORTFOLIO_DIR/public/colorado_river" "$PORTFOLIO_DIR/scripts" "$PORTFOLIO_DIR/data"
-  rsync -av --delete --exclude='.cache_usgs*' web/ "$PORTFOLIO_DIR/public/colorado_river/"
+  rsync -a --delete --exclude='.cache_usgs*' web/ "$PORTFOLIO_DIR/public/colorado_river/"
   cp data/colorado_river_basin.db "$PORTFOLIO_DIR/data/colorado_river_basin.db"
   cp scripts/export_sqlite_to_json.py "$PORTFOLIO_DIR/scripts/export_sqlite_to_json.py"
   cp src/fetch_water_data.py "$PORTFOLIO_DIR/scripts/fetch_colorado_river.py"
-  rsync -av --delete --exclude='__pycache__' src/water_data/ "$PORTFOLIO_DIR/scripts/water_data/"
+  rsync -a --delete --exclude='__pycache__' src/water_data/ "$PORTFOLIO_DIR/scripts/water_data/"
   cp src/fetch_replay_7d.py "$PORTFOLIO_DIR/scripts/fetch_replay_7d.py"
   cp src/fetch_replay_30d.py "$PORTFOLIO_DIR/scripts/fetch_replay_30d.py"
   (cd "$PORTFOLIO_DIR" && "$PY" scripts/export_sqlite_to_json.py)
