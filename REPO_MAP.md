@@ -7,14 +7,14 @@ Read this first instead of running exploratory directory scans or repo-wide grep
 | :--- | :--- | :--- |
 | **Main Dashboard** | `web/index.html`, `web/dashboard.js`, `web/editorial.css` | 4-Act Overview, Reservoir Storage/Heatmaps, Law of the River, Provenance modal |
 | **3D Basin Map** | `web/map.html`, `web/map_embed.html`, `web/app.js`, `web/style.css` | MapLibre 3D terrain + hydrology entrypoint (`web/app.js` loads `web/js/*`) |
-| **Map Modules** | `web/js/{state,apiSpecs,portalLinks,liveTelemetry,mapLayers,metricsAndPopups,sidebarTray,controls}.js` | Modularized map state, API snippets, portal links, live USGS/CDWR overlay, MapLibre layers, popups, drawer, controls |
+| **Map Modules** | `web/js/{state,apiSpecs,portalLinks,usgsClient,liveTelemetry,mapLayers,metricsAndPopups,sidebarTray,controls}.js` | Modularized map state, API snippets, portal links, shared USGS client, live telemetry, MapLibre layers, popups, drawer, controls |
 | **Map Add-ons** | `web/flowReplay.js`, `web/cameraFlight.js` | 7D/30D replay engine + keyboard/3D camera flight |
-| **Standalone Views** | `web/sankey.html`, `web/pipeline.html`, `web/telemetry.html`, `web/ml_analysis.html`, `web/law.html`, `web/data_sources.html`, `web/methodology.html` | Water Budget Sankey, Transit Schematic, Gages Table, RBI Flashiness ML, Law, Data Sources, Methodology |
+| **Standalone Views** | `web/sankey.html`, `web/pipeline.html`, `web/telemetry.html` + `web/js/telemetry.js`, `web/ml_analysis.html`, `web/law.html`, `web/data_sources.html`, `web/methodology.html` | Water Budget Sankey, Transit Schematic, Gages Table, RBI Flashiness ML, Law, Data Sources, Methodology |
 
 ## Data Ingestion & Network (`src/`)
 | File | Role |
 | :--- | :--- |
-| `src/fetch_water_data.py` + `src/water_data/{stations_config,providers,validation,sqlite_sync}.py` | Live USGS/CDWR/USBR ingestion (`--quiet` for compact output), validation, SQLite sync & JSON export |
+| `src/fetch_water_data.py` + `src/water_data/{stations_config,usgs_client,providers,validation,sqlite_sync}.py` | Live USGS/CDWR/USBR ingestion (`--quiet` for compact output), validation, SQLite sync & JSON export |
 | `src/fetch_historical_portal_data.py` | Historical reservoir storage/elevation matrices + Lees Ferry daily |
 | `src/fetch_replay_7d.py`, `src/fetch_replay_30d.py` | 7-day and 30-day hydrograph replay matrices |
 | `src/fetch_historical_normals.py` | Rebuilds `web/data/historical_normals.json` from SQLite |

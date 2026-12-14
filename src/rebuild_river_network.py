@@ -2,7 +2,7 @@
 """
 Single-Spec Declarative River Network Generator (Colorado River Basin).
 
-Rebuilds web/data/river_network.geojson and web/data/river_network.json
+Rebuilds web/data/river_network.geojson
 deterministically from:
   1. data/river_spines.geojson    (34 clean, continuous, headwaters->mouth LineStrings)
   2. web/data/geography.json      (tracked dam coordinates)
@@ -37,7 +37,6 @@ SPINES_PATH = os.path.join(REPO_ROOT, "data", "river_spines.geojson")
 GEOGRAPHY_PATH = os.path.join(REPO_ROOT, "web", "data", "geography.json")
 METRICS_PATH = os.path.join(REPO_ROOT, "web", "data", "latest_metrics.json")
 OUT_GEOJSON = os.path.join(REPO_ROOT, "web", "data", "river_network.geojson")
-OUT_JSON = os.path.join(REPO_ROOT, "web", "data", "river_network.json")
 
 
 def dist_km(p1, p2):
@@ -689,9 +688,8 @@ def main():
     assert not orphans, f"Orphaned active streamflow gages: {orphans}"
 
     fc = {"type": "FeatureCollection", "features": out_features}
-    for path in (OUT_GEOJSON, OUT_JSON):
-        with open(path, "w") as f:
-            json.dump(fc, f)
+    with open(OUT_GEOJSON, "w") as f:
+        json.dump(fc, f)
 
     counts = {}
     for feat in out_features:

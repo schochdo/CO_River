@@ -1,9 +1,9 @@
 #!/usr/bin/env python3
 """
 Deterministic Hydrologic Control Unit (HCU) River Network Audit Engine.
-Validates all reaches in web/data/river_network.geojson and web/data/river_network.json
-against web/data/latest_metrics.json and web/data/historical_normals.json,
-exports qa_reach_audit.csv, and exits non-zero on hard integrity failures.
+Validates all reaches in web/data/river_network.geojson against web/data/latest_metrics.json
+and web/data/historical_normals.json, exports qa_reach_audit.csv, and exits non-zero
+on hard integrity failures.
 """
 from __future__ import annotations
 
@@ -87,15 +87,12 @@ def _format_formula(flow_formula: list) -> str:
 def run_audit() -> int:
     repo_root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
     geojson_path = os.path.join(repo_root, "web", "data", "river_network.geojson")
-    json_path = os.path.join(repo_root, "web", "data", "river_network.json")
     metrics_path = os.path.join(repo_root, "web", "data", "latest_metrics.json")
     normals_path = os.path.join(repo_root, "web", "data", "historical_normals.json")
     output_csv_path = os.path.join(repo_root, "qa_reach_audit.csv")
 
     with open(geojson_path, "r", encoding="utf-8") as f:
         rn_geo = json.load(f)
-    with open(json_path, "r", encoding="utf-8") as f:
-        rn_json = json.load(f)
     with open(metrics_path, "r", encoding="utf-8") as f:
         lm = json.load(f)
     with open(normals_path, "r", encoding="utf-8") as f:
@@ -110,30 +107,11 @@ def run_audit() -> int:
         if f.get("properties", {}).get("gauge_id")
     }
 
-    json_by_reach = {
-        f["properties"]["reach"]: f["properties"]
-        for f in rn_json.get("features", [])
-        if f.get("properties", {}).get("reach")
-    }
-    geo_reaches = {
-        f["properties"]["reach"]
-        for f in rn_geo.get("features", [])
-        if f.get("properties", {}).get("reach")
-    }
-
-    missing_in_json = sorted(geo_reaches - set(json_by_reach.keys()))
-    extra_in_json = sorted(set(json_by_reach.keys()) - geo_reaches)
-
     seen_direct_gages: dict[str, str] = {}
     mode_counts: dict[str, int] = {}
     hard_failures: list[str] = []
     warnings: list[str] = []
     rows: list[dict] = []
-
-    if missing_in_json:
-        hard_failures.append(f"Reaches missing in river_network.json: {missing_in_json}")
-    if extra_in_json:
-        hard_failures.append(f"Extra reaches in river_network.json: {extra_in_json}")
 
     for order_idx, feat in enumerate(rn_geo.get("features", []), start=1):
         props = feat.get("properties", {})
@@ -151,17 +129,7 @@ def run_audit() -> int:
         mode_counts[mode] = mode_counts.get(mode, 0) + 1
         flags: list[str] = []
 
-        # 1. GeoJSON <-> JSON parity
-        jp = json_by_reach.get(rid)
-        if jp is None:
-            flags.append("PARITY_MISMATCH")
-        else:
-            for key in ("reach_type", "attribution_mode", "gauge_id", "flow_formula"):
-                if jp.get(key) != props.get(key):
-                    flags.append("PARITY_MISMATCH")
-                    break
-
-        # 2. HCU 1-to-1 gage bijection & resolution
+        # 1. HCU 1-to-1 gage bijection & resolution
         if rtype in ("submerged_path", "ungaged"):
             if gid is not None or formula:
                 flags.append("INVALID_SUBMERGED_OR_UNGAGED")

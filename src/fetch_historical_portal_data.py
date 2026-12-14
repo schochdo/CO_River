@@ -20,6 +20,8 @@ from collections import defaultdict
 from datetime import datetime, timezone
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, os.path.join(REPO_ROOT, "src"))
+from water_data.usgs_client import fetch_usgs_dv
 DB_PATH = os.path.join(REPO_ROOT, "data", "colorado_river_basin.db")
 MONTHS = ["JAN", "FEB", "MAR", "APR", "MAY", "JUN", "JUL", "AUG", "SEP", "OCT", "NOV", "DEC"]
 
@@ -291,10 +293,10 @@ def main():
         print(f"  Updated basin_storage_timeline[{cur_cal_yr}] as_of={base['as_of_date']} total={base['total_major_storage_maf']} MAF")
 
     # 6. Lee's Ferry Daily Streamflow (2024 - Present)
-    lees_txt = fetch_text("https://waterservices.usgs.gov/nwis/dv/?format=json&sites=09380000&startDT=2024-01-01&parameterCd=00060", timeout=20)
-    if lees_txt:
+    lees_ts = fetch_usgs_dv(["09380000"], parameter_cd="00060", start_dt="2024-01-01", timeout=20, retries=2)
+    if lees_ts:
         try:
-            raw_lees = json.loads(lees_txt)["value"]["timeSeries"][0]["values"][0]["value"]
+            raw_lees = lees_ts[0]["values"][0]["value"]
             cnt = 0
             for p in raw_lees:
                 val = p.get("value")

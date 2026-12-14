@@ -11,7 +11,6 @@ web/vendor/
 
 # Large minified GeoJSON/JSON data artifacts (inspect with python3 -c, not grep)
 web/data/*.geojson
-web/data/river_network.json
 web/data/portal_historical.json
 web/data/historical_normals.json
 web/data/replay_7d.json

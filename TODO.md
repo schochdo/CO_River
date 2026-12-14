@@ -4,8 +4,8 @@
 
 - [ ] **Migrate USGS API (`waterservices.usgs.gov` → `api.waterdata.usgs.gov`, Deadline: Feb 22, 2027):**
   - [ ] Register free self-service `api.data.gov` / USGS API key and add `USGS_API_KEY` to GitHub Actions Secrets (`update_data.yml`).
-  - [ ] Update Python ingestion (`src/water_data/providers.py`, `src/fetch_replay_7d.py`, `src/fetch_replay_30d.py`, `src/fetch_historical_portal_data.py`, plus offline helpers `src/compute_rbi_and_sentinels.py` & `scripts/download_raw_sources.py`) to OGC `continuous` / `daily` endpoints.
-  - [ ] Update browser live-refresh & popup code snippets (`web/js/liveTelemetry.js`, `web/js/apiSpecs.js`, `web/telemetry.html`) and provenance/notebook URLs (`scripts/audit_links.py` regex).
+  - [ ] Update Python USGS adapter (`src/water_data/usgs_client.py` — shared by `providers.py`, `fetch_replay_7d.py`, `fetch_replay_30d.py`, and `fetch_historical_portal_data.py`), plus offline helpers (`src/compute_rbi_and_sentinels.py`, `scripts/download_raw_sources.py`) to OGC `continuous` / `daily` endpoints.
+  - [ ] Update shared browser USGS client (`web/js/usgsClient.js` — shared by `web/js/liveTelemetry.js` and `web/js/telemetry.js`), popup snippets (`web/js/apiSpecs.js`), and provenance/notebook URLs (`scripts/audit_links.py` regex).
 
 ## Completed Pre-Submission Items
 
