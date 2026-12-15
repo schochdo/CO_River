@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-14T03:19:25.801575+00:00",
+  "generated_at": "2026-12-15T00:35:04.851707+00:00",
   "monthly_aggregation_method": "End-of-Month (EOM)",
   "lake_mead_historical": [
     {
@@ -1927,7 +1927,7 @@
         "SEP": 1037.8,
         "OCT": 1038.85,
         "NOV": 1041.35,
-        "DEC": 1041.77
+        "DEC": 1041.82
       },
       "min": 1037.8,
       "max": 1066.14,
@@ -2387,9 +2387,9 @@
     {
       "year": 2027,
       "min_af": 5169364.0,
-      "max_af": 6564276.0,
-      "mean_af": 5990041.0,
-      "year_end_af": 6564276.0
+      "max_af": 6568737.0,
+      "mean_af": 6013467.0,
+      "year_end_af": 6567462.0
     }
   ],
   "lees_ferry_daily": [
@@ -7928,12 +7928,12 @@
         "SEP": 3518.08,
         "OCT": 3531.9,
         "NOV": 3541.43,
-        "DEC": 3541.82
+        "DEC": 3541.87
       },
       "min": 3517.87,
-      "max": 3541.82,
-      "mean": 3528.96,
-      "range": 23.95
+      "max": 3541.87,
+      "mean": 3528.97,
+      "range": 24.0
     }
   ],
   "flaming_gorge_elevation_historical": [
@@ -9169,12 +9169,12 @@
         "SEP": 6007.21,
         "OCT": 6004.67,
         "NOV": 6002.5,
-        "DEC": 6001.88
+        "DEC": 6001.59
       },
-      "min": 6001.88,
+      "min": 6001.59,
       "max": 6022.81,
-      "mean": 6013.48,
-      "range": 20.93
+      "mean": 6013.46,
+      "range": 21.22
     }
   ],
   "navajo_elevation_historical": [
@@ -10536,12 +10536,12 @@
         "SEP": 6015.22,
         "OCT": 6049.16,
         "NOV": 6075.05,
-        "DEC": 6075.85
+        "DEC": 6075.82
       },
       "min": 6013.16,
-      "max": 6075.85,
+      "max": 6075.82,
       "mean": 6038.1,
-      "range": 62.69
+      "range": 62.66
     }
   ],
   "blue_mesa_elevation_historical": [
@@ -11840,11 +11840,11 @@
         "SEP": 7413.1,
         "OCT": 7416.33,
         "NOV": 7426.61,
-        "DEC": 7428.59
+        "DEC": 7428.93
       },
       "min": 7413.1,
       "max": 7467.76,
-      "mean": 7442.21,
+      "mean": 7442.24,
       "range": 54.66
     }
   ],
@@ -12304,12 +12304,12 @@
         "SEP": 8982.66,
         "OCT": 8978.68,
         "NOV": 8975.0,
-        "DEC": 8973.91
+        "DEC": 8973.82
       },
-      "min": 8973.91,
+      "min": 8973.82,
       "max": 8998.91,
-      "mean": 8989.66,
-      "range": 25.0
+      "mean": 8989.65,
+      "range": 25.09
     }
   ],
   "basin_storage_timeline": [
@@ -13383,15 +13383,15 @@
     },
     {
       "year": 2026,
-      "as_of_date": "2026-12-12",
-      "mead_maf": 7.1,
-      "powell_maf": 6.564,
-      "flaming_gorge_maf": 2.337,
-      "navajo_maf": 1.509,
-      "blue_mesa_maf": 0.205,
+      "as_of_date": "2026-12-13",
+      "mead_maf": 7.104,
+      "powell_maf": 6.567,
+      "flaming_gorge_maf": 2.329,
+      "navajo_maf": 1.508,
+      "blue_mesa_maf": 0.206,
       "dillon_maf": 0.147,
-      "granby_maf": 0.23,
-      "total_major_storage_maf": 17.715
+      "granby_maf": 0.229,
+      "total_major_storage_maf": 17.714
     }
   ]
 }
