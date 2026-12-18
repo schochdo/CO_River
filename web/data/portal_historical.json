@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-18T12:01:42.157037+00:00",
+  "generated_at": "2026-12-18T17:33:37.655331+00:00",
   "monthly_aggregation_method": "End-of-Month (EOM)",
   "lake_mead_historical": [
     {
@@ -2387,9 +2387,9 @@
     {
       "year": 2027,
       "min_af": 5169364.0,
-      "max_af": 6570649.0,
-      "mean_af": 6035118.0,
-      "year_end_af": 6570649.0
+      "max_af": 6572561.0,
+      "mean_af": 6042008.0,
+      "year_end_af": 6572561.0
     }
   ],
   "lees_ferry_daily": [
@@ -7932,12 +7932,12 @@
         "SEP": 3518.08,
         "OCT": 3531.9,
         "NOV": 3541.43,
-        "DEC": 3541.92
+        "DEC": 3541.95
       },
       "min": 3517.87,
-      "max": 3541.92,
+      "max": 3541.95,
       "mean": 3528.97,
-      "range": 24.05
+      "range": 24.08
     }
   ],
   "flaming_gorge_elevation_historical": [
@@ -9173,12 +9173,12 @@
         "SEP": 6007.21,
         "OCT": 6004.67,
         "NOV": 6002.5,
-        "DEC": 6001.36
+        "DEC": 6001.22
       },
-      "min": 6001.36,
+      "min": 6001.22,
       "max": 6022.81,
-      "mean": 6013.44,
-      "range": 21.45
+      "mean": 6013.43,
+      "range": 21.59
     }
   ],
   "navajo_elevation_historical": [
@@ -10540,12 +10540,12 @@
         "SEP": 6015.22,
         "OCT": 6049.16,
         "NOV": 6075.05,
-        "DEC": 6075.98
+        "DEC": 6076.04
       },
       "min": 6013.16,
-      "max": 6075.98,
-      "mean": 6038.11,
-      "range": 62.82
+      "max": 6076.04,
+      "mean": 6038.12,
+      "range": 62.88
     }
   ],
   "blue_mesa_elevation_historical": [
@@ -11844,7 +11844,7 @@
         "SEP": 7413.1,
         "OCT": 7416.33,
         "NOV": 7426.61,
-        "DEC": 7429.15
+        "DEC": 7429.23
       },
       "min": 7413.1,
       "max": 7467.76,
@@ -13387,12 +13387,12 @@
     },
     {
       "year": 2026,
-      "as_of_date": "2026-12-16",
-      "mead_maf": 7.108,
-      "powell_maf": 6.571,
-      "flaming_gorge_maf": 2.322,
+      "as_of_date": "2026-12-17",
+      "mead_maf": 7.109,
+      "powell_maf": 6.573,
+      "flaming_gorge_maf": 2.318,
       "navajo_maf": 1.511,
-      "blue_mesa_maf": 0.207,
+      "blue_mesa_maf": 0.208,
       "dillon_maf": 0.147,
       "granby_maf": 0.225,
       "total_major_storage_maf": 17.719
