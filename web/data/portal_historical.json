@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-20T21:25:49.954052+00:00",
+  "generated_at": "2026-12-21T04:03:03.334180+00:00",
   "monthly_aggregation_method": "End-of-Month (EOM)",
   "lake_mead_historical": [
     {
@@ -10544,12 +10544,12 @@
         "SEP": 6015.22,
         "OCT": 6049.16,
         "NOV": 6075.05,
-        "DEC": 6076.09
+        "DEC": 6076.15
       },
       "min": 6013.16,
-      "max": 6076.09,
-      "mean": 6038.12,
-      "range": 62.93
+      "max": 6076.15,
+      "mean": 6038.13,
+      "range": 62.99
     }
   ],
   "blue_mesa_elevation_historical": [
@@ -11848,11 +11848,11 @@
         "SEP": 7413.1,
         "OCT": 7416.33,
         "NOV": 7426.61,
-        "DEC": 7429.35
+        "DEC": 7429.47
       },
       "min": 7413.1,
       "max": 7467.76,
-      "mean": 7442.27,
+      "mean": 7442.28,
       "range": 54.66
     }
   ],
@@ -13392,14 +13392,14 @@
     {
       "year": 2026,
       "as_of_date": "2026-12-19",
-      "mead_maf": 7.11,
+      "mead_maf": 7.111,
       "powell_maf": 6.572,
       "flaming_gorge_maf": 2.314,
       "navajo_maf": 1.513,
       "blue_mesa_maf": 0.209,
       "dillon_maf": 0.146,
       "granby_maf": 0.223,
-      "total_major_storage_maf": 17.718
+      "total_major_storage_maf": 17.719
     }
   ]
 }
