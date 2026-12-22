@@ -26,6 +26,7 @@ import os
 import re
 import ssl
 import sys
+import time
 import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
@@ -138,7 +139,10 @@ def collect_links() -> tuple[dict[str, set[str]], list[str]]:
     return urls, policy_errors
 
 
-def check_url(u: str) -> tuple[str, int, str, str, str]:
+TRANSIENT_HTTP_CODES = {429, 502, 503, 504}
+
+
+def check_url(u: str, retries: int = 3) -> tuple[str, int, str, str, str]:
     ctx = ssl.create_default_context()
     req = urllib.request.Request(
         u,
@@ -147,16 +151,24 @@ def check_url(u: str) -> tuple[str, int, str, str, str]:
             "Accept": "text/html,application/xhtml+xml,application/xml;q=0.9,*/*;q=0.8",
         },
     )
-    try:
-        with urllib.request.urlopen(req, timeout=15, context=ctx) as r:
-            ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
-            sample = r.read(2048).decode("utf-8", errors="ignore")
-            return (u, r.status, ctype, sample, "")
-    except urllib.error.HTTPError as e:
-        ctype = (e.headers.get("Content-Type") or "").split(";")[0].strip().lower()
-        return (u, e.code, ctype, "", str(e.reason))
-    except Exception as e:
-        return (u, 0, "", "", str(e))
+    last_result: tuple[str, int, str, str, str] = (u, 0, "", "", "unknown error")
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=20, context=ctx) as r:
+                ctype = (r.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+                sample = r.read(2048).decode("utf-8", errors="ignore")
+                return (u, r.status, ctype, sample, "")
+        except urllib.error.HTTPError as e:
+            ctype = (e.headers.get("Content-Type") or "").split(";")[0].strip().lower()
+            last_result = (u, e.code, ctype, "", str(e.reason))
+            if e.code not in TRANSIENT_HTTP_CODES or attempt == retries - 1:
+                return last_result
+        except Exception as e:
+            last_result = (u, 0, "", "", str(e))
+            if attempt == retries - 1:
+                return last_result
+        time.sleep(2 ** (attempt + 1))
+    return last_result
 
 
 def main() -> int:
@@ -170,7 +182,7 @@ def main() -> int:
     failures = list(policy_errors)
 
     if not args.offline:
-        with ThreadPoolExecutor(max_workers=12) as ex:
+        with ThreadPoolExecutor(max_workers=6) as ex:
             results = list(ex.map(check_url, sorted(urls)))
 
         for u, status, ctype, sample, err in results:

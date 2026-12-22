@@ -37,6 +37,8 @@ import datetime
 import os
 import re
 import sys
+import time
+import urllib.error
 import urllib.request
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -97,16 +99,29 @@ def write_registry(rows: dict[str, dict]) -> None:
             w.writerow({fld: rows[k].get(fld, "") for fld in FIELDS})
 
 
-def fetch_title(url: str) -> tuple[int, str]:
+TRANSIENT_HTTP_CODES = {429, 502, 503, 504}
+
+
+def fetch_title(url: str, retries: int = 3) -> tuple[int, str]:
     req = urllib.request.Request(url, headers={
         "User-Agent": "Mozilla/5.0 (Macintosh) AppleWebKit/537.36 Chrome/124 Safari/537.36",
         "Accept": "text/html,*/*"})
-    with urllib.request.urlopen(req, timeout=25) as r:
-        html = r.read(400000).decode("utf-8", "ignore")
-        status = r.status
-    m = re.search(r'<h1 class="text-center">\s*(.*?)\s*</h1>', html, re.S) or \
-        re.search(r"<title[^>]*>\s*(.*?)\s*</title>", html, re.S | re.I)
-    return status, re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+    for attempt in range(retries):
+        try:
+            with urllib.request.urlopen(req, timeout=25) as r:
+                html = r.read(400000).decode("utf-8", "ignore")
+                status = r.status
+            m = re.search(r'<h1 class="text-center">\s*(.*?)\s*</h1>', html, re.S) or \
+                re.search(r"<title[^>]*>\s*(.*?)\s*</title>", html, re.S | re.I)
+            return status, re.sub(r"\s+", " ", m.group(1)).strip() if m else ""
+        except urllib.error.HTTPError as e:
+            if e.code not in TRANSIENT_HTTP_CODES or attempt == retries - 1:
+                raise
+        except Exception:
+            if attempt == retries - 1:
+                raise
+        time.sleep(2 ** (attempt + 1))
+    raise RuntimeError(f"exhausted retries for {url}")
 
 
 def check_offline(links, reg) -> int:
