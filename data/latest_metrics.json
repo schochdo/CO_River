@@ -1,14 +1,14 @@
 {
-  "fetched_at": "2026-12-21T14:10:02.552582+00:00",
+  "fetched_at": "2026-12-22T00:01:38.731181+00:00",
   "dam_releases": {
     "hoover_dam": {
       "id": "USBR_HOOVER",
       "name": "Hoover Dam Hydroelectric Release",
-      "flow_cfs": 16650.0,
-      "timestamp": "2026-12-20T20:00:00-07:00",
+      "flow_cfs": 1694.0,
+      "timestamp": "2026-12-21T16:00:00-07:00",
       "source": "USBR Lower Colorado Hourly Operations",
       "source_url": "https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html",
-      "age_hours": 0.9,
+      "age_hours": 1.0,
       "data_status": "live",
       "lat": 36.00956,
       "lon": -114.74314
@@ -16,11 +16,11 @@
     "davis_dam": {
       "id": "USBR_DAVIS",
       "name": "Davis Dam Hydroelectric Release",
-      "flow_cfs": 9220.0,
-      "timestamp": "2026-12-20T20:00:00-07:00",
+      "flow_cfs": 4356.0,
+      "timestamp": "2026-12-21T16:00:00-07:00",
       "source": "USBR Lower Colorado Hourly Operations",
       "source_url": "https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html",
-      "age_hours": 0.9,
+      "age_hours": 1.0,
       "data_status": "live",
       "lat": 35.19286,
       "lon": -114.57208
@@ -28,11 +28,11 @@
     "parker_dam": {
       "id": "USBR_PARKER",
       "name": "Parker Dam Hydroelectric Release",
-      "flow_cfs": 14302.0,
-      "timestamp": "2026-12-20T20:00:00-07:00",
+      "flow_cfs": 1948.0,
+      "timestamp": "2026-12-21T16:00:00-07:00",
       "source": "USBR Lower Colorado Hourly Operations",
       "source_url": "https://www.usbr.gov/lc/region/g4000/riverops/hourly7.html",
-      "age_hours": 0.9,
+      "age_hours": 1.0,
       "data_status": "live",
       "lat": 34.27943,
       "lon": -114.13613
@@ -968,9 +968,9 @@
       "name": "Colorado River below Davis Dam (USBR Hydroelectric Release)",
       "provider": "USBR",
       "type": "streamflow",
-      "flow_cfs": 9220.0,
-      "timestamp": "2026-12-20T20:00:00-07:00",
-      "age_hours": 0.9,
+      "flow_cfs": 4356.0,
+      "timestamp": "2026-12-21T16:00:00-07:00",
+      "age_hours": 1.0,
       "data_status": "live",
       "lat": 35.1989,
       "lon": -114.5683
@@ -980,9 +980,9 @@
       "name": "Colorado River below Hoover Dam (USBR Hydroelectric Release)",
       "provider": "USBR",
       "type": "streamflow",
-      "flow_cfs": 16650.0,
-      "timestamp": "2026-12-20T20:00:00-07:00",
-      "age_hours": 0.9,
+      "flow_cfs": 1694.0,
+      "timestamp": "2026-12-21T16:00:00-07:00",
+      "age_hours": 1.0,
       "data_status": "live",
       "lat": 36.0156,
       "lon": -114.7378
@@ -992,9 +992,9 @@
       "name": "Colorado River below Parker Dam (USBR Hydroelectric Release)",
       "provider": "USBR",
       "type": "streamflow",
-      "flow_cfs": 14302.0,
-      "timestamp": "2026-12-20T20:00:00-07:00",
-      "age_hours": 0.9,
+      "flow_cfs": 1948.0,
+      "timestamp": "2026-12-21T16:00:00-07:00",
+      "age_hours": 1.0,
       "data_status": "live",
       "lat": 34.2981,
       "lon": -114.1678
@@ -1006,9 +1006,9 @@
       "name": "Alva B. Adams Tunnel",
       "provider": "CDWR",
       "type": "diversion_tunnel",
-      "flow_cfs": 548.0,
-      "timestamp": "2026-12-21T05:00:00",
-      "age_hours": 2.2,
+      "flow_cfs": 552.0,
+      "timestamp": "2026-12-21T15:00:00",
+      "age_hours": 2.0,
       "data_status": "live",
       "lat": 40.3283,
       "lon": -105.5786
@@ -1019,8 +1019,8 @@
       "provider": "CDWR",
       "type": "diversion_tunnel",
       "flow_cfs": 0.0,
-      "timestamp": "2026-12-21T05:00:00",
-      "age_hours": 2.2,
+      "timestamp": "2026-12-21T15:00:00",
+      "age_hours": 2.0,
       "data_status": "live",
       "lat": 39.2619,
       "lon": -106.5297
@@ -1031,8 +1031,8 @@
       "provider": "CDWR",
       "type": "diversion_tunnel",
       "flow_cfs": 0.0,
-      "timestamp": "2026-12-21T05:00:00",
-      "age_hours": 2.2,
+      "timestamp": "2026-12-21T15:00:00",
+      "age_hours": 2.0,
       "data_status": "live",
       "lat": 39.295,
       "lon": -106.38
@@ -1042,9 +1042,9 @@
       "name": "Moffat Water Tunnel",
       "provider": "CDWR",
       "type": "diversion_tunnel",
-      "flow_cfs": 8.8,
-      "timestamp": "2026-12-21T05:00:00",
-      "age_hours": 2.2,
+      "flow_cfs": 9.0,
+      "timestamp": "2026-12-21T15:00:00",
+      "age_hours": 2.0,
       "data_status": "live",
       "lat": 39.9022,
       "lon": -105.6433
@@ -1054,9 +1054,9 @@
       "name": "Harold D. Roberts Tunnel",
       "provider": "CDWR",
       "type": "diversion_tunnel",
-      "flow_cfs": 70.4,
-      "timestamp": "2026-12-21T05:00:00",
-      "age_hours": 2.2,
+      "flow_cfs": 70.7,
+      "timestamp": "2026-12-21T15:00:00",
+      "age_hours": 2.0,
       "data_status": "live",
       "lat": 39.4633,
       "lon": -105.6797
@@ -1067,8 +1067,8 @@
       "provider": "CDWR",
       "type": "diversion_tunnel",
       "flow_cfs": 17.8,
-      "timestamp": "2026-12-21T05:00:00",
-      "age_hours": 2.2,
+      "timestamp": "2026-12-21T15:00:00",
+      "age_hours": 2.0,
       "data_status": "live",
       "lat": 39.076,
       "lon": -106.535
@@ -1082,7 +1082,7 @@
       "type": "diversion_canal",
       "flow_cfs": null,
       "timestamp": "2022-09-30T00:00:00.000",
-      "age_hours": 37039.2,
+      "age_hours": 37049.0,
       "data_status": "offline",
       "lat": 34.31612564,
       "lon": -114.1571702
@@ -1094,7 +1094,7 @@
       "type": "diversion_canal",
       "flow_cfs": 2070.0,
       "timestamp": "2026-11-30T00:00:00.000",
-      "age_hours": 511.2,
+      "age_hours": 521.0,
       "data_status": "delayed",
       "lat": 34.28890386,
       "lon": -114.1110573
@@ -1106,7 +1106,7 @@
       "type": "diversion_canal",
       "flow_cfs": 1240.0,
       "timestamp": "2026-11-30T00:00:00.000",
-      "age_hours": 511.2,
+      "age_hours": 521.0,
       "data_status": "delayed",
       "lat": 32.7056,
       "lon": -114.7292
@@ -1132,15 +1132,15 @@
       "type": "reservoir",
       "category": "system",
       "operator": null,
-      "elevation_ft": 1041.9,
+      "elevation_ft": 1042.0,
       "feet_below_full": null,
       "storage_af": 7108371.0,
       "capacity_af": 26134000.0,
       "capacity_pct": 27.2,
       "role": "Lower Basin Primary Storage & Delivery Regulation",
-      "timestamp": "2026-12-20",
+      "timestamp": "2026-12-21T16:00:00-07:00",
       "age_hours": 0.0,
-      "data_status": "daily",
+      "data_status": "live",
       "lat": 36.0156,
       "lon": -114.7378,
       "provider": "USBR"
@@ -1152,15 +1152,15 @@
       "type": "reservoir",
       "category": "system",
       "operator": null,
-      "elevation_ft": 3541.6,
+      "elevation_ft": 3541.9,
       "feet_below_full": null,
       "storage_af": 6571286.0,
       "capacity_af": 24322000.0,
       "capacity_pct": 27.0,
       "role": "Upper Basin Bank & Compact Delivery to Lower Basin",
-      "timestamp": "2026-12-21T05:45:00.000-07:00",
+      "timestamp": "2026-12-20",
       "age_hours": 0.0,
-      "data_status": "live",
+      "data_status": "daily",
       "lat": 36.9367,
       "lon": -111.4839,
       "provider": "USBR / USGS"
@@ -1192,13 +1192,13 @@
       "type": "reservoir",
       "category": "system",
       "operator": null,
-      "elevation_ft": 640.0,
+      "elevation_ft": 640.1,
       "feet_below_full": null,
-      "storage_af": 1616000.0,
+      "storage_af": 1678300.0,
       "capacity_af": 1810000.0,
-      "capacity_pct": 89.3,
+      "capacity_pct": 92.7,
       "role": "Downstream Regulation & Mexican Treaty Deliveries",
-      "timestamp": "2026-12-21T06:45:00.000-07:00",
+      "timestamp": "2026-12-21T16:00:00-07:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 35.1989,
@@ -1214,13 +1214,13 @@
       "operator": null,
       "elevation_ft": 6076.2,
       "feet_below_full": null,
-      "storage_af": 1513091.0,
+      "storage_af": 1514119.0,
       "capacity_af": 1696000.0,
-      "capacity_pct": 89.2,
+      "capacity_pct": 89.3,
       "role": "San Juan Basin & Navajo Nation Irrigation Supply",
-      "timestamp": null,
+      "timestamp": "2026-12-20",
       "age_hours": 0.0,
-      "data_status": "offline",
+      "data_status": "daily",
       "lat": 36.8042,
       "lon": -107.6144,
       "provider": "USBR"
@@ -1254,11 +1254,11 @@
       "operator": null,
       "elevation_ft": 446.4,
       "feet_below_full": null,
-      "storage_af": 549700.0,
+      "storage_af": 552500.0,
       "capacity_af": 619400.0,
-      "capacity_pct": 88.7,
+      "capacity_pct": 89.2,
       "role": "Forebay Pumping Pool for CRA & CAP Aqueducts",
-      "timestamp": "2026-12-21T06:30:00.000-07:00",
+      "timestamp": "2026-12-21T15:30:00.000-07:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 34.2981,
@@ -1272,13 +1272,13 @@
       "type": "reservoir",
       "category": "front_range",
       "operator": "USBR / Northern Water",
-      "elevation_ft": 8226.7,
-      "feet_below_full": 53.3,
-      "storage_af": 220950.0,
+      "elevation_ft": 8226.6,
+      "feet_below_full": 53.4,
+      "storage_af": 220506.0,
       "capacity_af": 539800.0,
-      "capacity_pct": 40.9,
+      "capacity_pct": 40.8,
       "role": "C-BT Project Primary Storage -> Adams Tunnel",
-      "timestamp": "2026-12-21T05:00:00",
+      "timestamp": "2026-12-21T15:00:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 40.1488,
@@ -1294,11 +1294,11 @@
       "operator": "Denver Water",
       "elevation_ft": 8973.3,
       "feet_below_full": 43.7,
-      "storage_af": 146098.0,
+      "storage_af": 146047.0,
       "capacity_af": 257114.0,
       "capacity_pct": 56.8,
       "role": "Primary West Slope Storage -> Roberts Tunnel to Denver",
-      "timestamp": "2026-12-21T06:00:00",
+      "timestamp": "2026-12-21T16:00:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 39.6183,
@@ -1314,11 +1314,11 @@
       "operator": "USBR",
       "elevation_ft": 7836.7,
       "feet_below_full": 113.3,
-      "storage_af": 19757.0,
+      "storage_af": 19754.0,
       "capacity_af": 153639.0,
       "capacity_pct": 12.9,
       "role": "West Slope Compensatory Storage (C-BT Replacement)",
-      "timestamp": "2026-12-21T05:00:00",
+      "timestamp": "2026-12-21T15:00:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 39.8783,
@@ -1332,13 +1332,13 @@
       "type": "reservoir",
       "category": "front_range",
       "operator": "Aurora & Colorado Springs Utilities",
-      "elevation_ft": 10249.1,
-      "feet_below_full": 10.9,
-      "storage_af": 15766.0,
+      "elevation_ft": 10249.2,
+      "feet_below_full": 10.8,
+      "storage_af": 15768.0,
       "capacity_af": 43600.0,
       "capacity_pct": 36.2,
       "role": "Homestake Project Storage -> Homestake Tunnel to Arkansas Basin",
-      "timestamp": "2026-12-21T06:00:00",
+      "timestamp": "2026-12-21T15:00:00",
       "age_hours": 0.0,
       "data_status": "live",
       "lat": 39.355,
@@ -1347,27 +1347,27 @@
     }
   ],
   "validation": {
-    "timestamp": "2026-12-21T14:10:02.515430+00:00",
+    "timestamp": "2026-12-22T00:01:38.682995+00:00",
     "overall_status": "VALID",
     "stale_stations": [
       {
         "id": "09424150",
         "name": "Colorado River Aqueduct",
-        "age_hours": 37039.2,
+        "age_hours": 37049.0,
         "status": "offline",
         "timestamp": "2022-09-30T00:00:00.000"
       },
       {
         "id": "09426650",
         "name": "Central Arizona Project (CAP Aqueduct)",
-        "age_hours": 511.2,
+        "age_hours": 521.0,
         "status": "delayed",
         "timestamp": "2026-11-30T00:00:00.000"
       },
       {
         "id": "09522000",
         "name": "Canal Alimentador Central (Central Feeder Canal)",
-        "age_hours": 511.2,
+        "age_hours": 521.0,
         "status": "delayed",
         "timestamp": "2026-11-30T00:00:00.000"
       }
@@ -1408,9 +1408,34 @@
           "gauge_id": "09070500"
         },
         {
+          "reach": "glenwood_cameo",
+          "name": "Colorado River - Glenwood Springs to Rifle Corridor",
+          "gauge_id": "09085100"
+        },
+        {
+          "reach": "cameo_grand_junction",
+          "name": "Colorado River - Rifle through De Beque & Cameo to Grand Junction",
+          "gauge_id": "09095500"
+        },
+        {
+          "reach": "colorado_stateline_cisco",
+          "name": "Colorado River - Grand Junction to Dolores Confluence (CO-UT State Line)",
+          "gauge_id": "09163500"
+        },
+        {
+          "reach": "grand_valley_cisco",
+          "name": "Colorado River - Dolores Confluence past Cisco & Moab to Green Confluence",
+          "gauge_id": "09180500"
+        },
+        {
           "reach": "cataract_canyon",
           "name": "Colorado River - Green River Confluence through Cataract Canyon to Lake Powell",
           "gauge_id": null
+        },
+        {
+          "reach": "lees_ferry",
+          "name": "Colorado River - Glen Canyon Dam to Lees Ferry (Paria Confluence)",
+          "gauge_id": "09380000"
         },
         {
           "reach": "marble_canyon",
@@ -1418,24 +1443,29 @@
           "gauge_id": null
         },
         {
-          "reach": "lower_basin_hoover_davis",
-          "name": "Colorado River - Hoover Dam to Davis Dam (Lake Mohave)",
-          "gauge_id": "USBR-HOOVER"
+          "reach": "grand_canyon",
+          "name": "Colorado River - Little Colorado Confluence past Phantom Ranch to Havasu Creek",
+          "gauge_id": "09402500"
         },
         {
-          "reach": "lower_basin_davis_parker",
-          "name": "Colorado River - Davis Dam to Parker Dam (Lake Havasu)",
-          "gauge_id": "USBR-DAVIS"
-        },
-        {
-          "reach": "lower_basin_parker_headgate",
-          "name": "Colorado River - Parker Dam to Headgate Rock Dam",
-          "gauge_id": "USBR-PARKER"
+          "reach": "grand_canyon_lower",
+          "name": "Colorado River - Havasu Creek past Diamond Creek to Lake Mead",
+          "gauge_id": "09404200"
         },
         {
           "reach": "lower_basin_parker_paloverde",
           "name": "Colorado River - Headgate Rock Dam to Palo Verde Dam",
           "gauge_id": null
+        },
+        {
+          "reach": "lower_basin_paloverde_imperial",
+          "name": "Colorado River - Palo Verde Dam to Imperial Dam",
+          "gauge_id": "09429100"
+        },
+        {
+          "reach": "lower_basin_imperial_gila",
+          "name": "Colorado River - Imperial Dam to Gila River Confluence",
+          "gauge_id": "09429500"
         },
         {
           "reach": "lower_basin_above_morelos",
@@ -1458,9 +1488,29 @@
           "gauge_id": "09209400"
         },
         {
+          "reach": "green_fontenelle_greenriverwy",
+          "name": "Green River - Fontenelle Dam to Big Sandy Confluence",
+          "gauge_id": "09211200"
+        },
+        {
           "reach": "green_greenriverwy_flaminggorge",
           "name": "Green River - Big Sandy Confluence past Green River, WY to Flaming Gorge",
           "gauge_id": "09217000"
+        },
+        {
+          "reach": "green_upper",
+          "name": "Green River - Flaming Gorge Dam to Echo Park (Yampa Confluence)",
+          "gauge_id": "09234500"
+        },
+        {
+          "reach": "green_middle",
+          "name": "Green River - Echo Park through Split Mountain & Jensen",
+          "gauge_id": "09261000"
+        },
+        {
+          "reach": "green_above_ouray",
+          "name": "Green River - Uinta Basin to Ouray (Above White & Duchesne Confluences)",
+          "gauge_id": "09272400"
         },
         {
           "reach": "green_ouray_desolation",
@@ -1483,6 +1533,46 @@
           "gauge_id": null
         },
         {
+          "reach": "gunnison_headwaters",
+          "name": "Taylor & Gunnison Rivers - Taylor Park Dam to Blue Mesa Reservoir",
+          "gauge_id": "09114500"
+        },
+        {
+          "reach": "gunnison_upper",
+          "name": "Gunnison River - Crystal Dam & Black Canyon to Delta",
+          "gauge_id": "09128000"
+        },
+        {
+          "reach": "gunnison_river",
+          "name": "Gunnison River - Delta to Grand Junction (Below Uncompahgre)",
+          "gauge_id": "09152500"
+        },
+        {
+          "reach": "sanjuan_headwaters",
+          "name": "San Juan River - Headwaters to Navajo Reservoir",
+          "gauge_id": "09342500"
+        },
+        {
+          "reach": "sanjuan_upper",
+          "name": "San Juan River - Navajo Dam to Farmington (Animas Confluence)",
+          "gauge_id": "09355500"
+        },
+        {
+          "reach": "sanjuan_farmington_shiprock",
+          "name": "San Juan River - Farmington to Chaco Confluence (Below Animas)",
+          "gauge_id": "09365000"
+        },
+        {
+          "reach": "sanjuan_shiprock_bluff",
+          "name": "San Juan River - Chaco Confluence past Shiprock & Four Corners to Aneth",
+          "gauge_id": "09368000"
+        },
+        {
+          "reach": "sanjuan_bluff_powell",
+          "name": "San Juan River - Aneth past Bluff & Goosenecks to Lake Powell",
+          "gauge_id": "09379500"
+        },
+        {
           "reach": "dolores_headwaters",
           "name": "Dolores River - Headwaters to McPhee Dam",
           "gauge_id": "09166500"
@@ -1493,14 +1583,104 @@
           "gauge_id": "09169500"
         },
         {
+          "reach": "dolores_bedrock_cisco",
+          "name": "Dolores River - San Miguel Confluence past Cisco to Colorado River",
+          "gauge_id": "09180000"
+        },
+        {
+          "reach": "blue_river_headwaters",
+          "name": "Blue River - Headwaters to Dillon Reservoir",
+          "gauge_id": "09046600"
+        },
+        {
+          "reach": "blue_river_middle",
+          "name": "Blue River - Dillon Dam to Green Mountain Dam",
+          "gauge_id": "09050700"
+        },
+        {
+          "reach": "blue_river",
+          "name": "Blue River - Green Mountain Dam to Colorado River (Kremmling)",
+          "gauge_id": "09057500"
+        },
+        {
+          "reach": "salt_headwaters",
+          "name": "Salt River - Headwaters to Theodore Roosevelt Dam",
+          "gauge_id": "09498500"
+        },
+        {
+          "reach": "salt_stewart_verde",
+          "name": "Salt River - Stewart Mountain Dam to Verde River Confluence",
+          "gauge_id": "09502000"
+        },
+        {
           "reach": "salt_verde_granitereef",
           "name": "Salt River - Verde Confluence to Granite Reef Diversion Dam",
           "gauge_id": null
         },
         {
+          "reach": "salt_river",
+          "name": "Salt River - Granite Reef Dam through Phoenix to Gila Confluence",
+          "gauge_id": "09512165"
+        },
+        {
+          "reach": "verde_headwaters",
+          "name": "Verde River - Headwaters past Camp Verde to Horseshoe Dam",
+          "gauge_id": "09506000"
+        },
+        {
           "reach": "verde_horseshoe_bartlett",
           "name": "Verde River - Horseshoe Dam to Bartlett Dam",
           "gauge_id": null
+        },
+        {
+          "reach": "verde_bartlett_tailwater",
+          "name": "Verde River - Bartlett Dam Release Reach",
+          "gauge_id": "09510000"
+        },
+        {
+          "reach": "verde_river",
+          "name": "Verde River - Fort McDowell & Scottsdale to Salt Confluence",
+          "gauge_id": "09511300"
+        },
+        {
+          "reach": "gila_above_coolidge",
+          "name": "Gila River - New Mexico Headwaters past Calva to Coolidge Dam",
+          "gauge_id": "09466500"
+        },
+        {
+          "reach": "gila_coolidge_sanpedro",
+          "name": "Gila River - Coolidge Dam to San Pedro Confluence",
+          "gauge_id": "09469500"
+        },
+        {
+          "reach": "gila_river",
+          "name": "Gila River - San Pedro Confluence past Kelvin to Salt Confluence",
+          "gauge_id": "09474000"
+        },
+        {
+          "reach": "gila_salt_paintedrock",
+          "name": "Gila River - Salt Confluence past Goodyear to Painted Rock Dam",
+          "gauge_id": "09514100"
+        },
+        {
+          "reach": "gila_paintedrock_dome",
+          "name": "Gila River - Painted Rock Dam to Dateland / Mohawk Valley",
+          "gauge_id": "09519800"
+        },
+        {
+          "reach": "gila_lower",
+          "name": "Gila River - Mohawk Valley past Dome to Colorado Confluence (Yuma)",
+          "gauge_id": "09520500"
+        },
+        {
+          "reach": "little_colorado_upper",
+          "name": "Little Colorado River - Headwaters past St. Johns to Lyman Dam",
+          "gauge_id": "09384000"
+        },
+        {
+          "reach": "little_colorado_river",
+          "name": "Little Colorado River - Lyman Dam through Cameron Gorge to Grand Canyon",
+          "gauge_id": "09402000"
         },
         {
           "reach": "yampa_upper",
@@ -1513,9 +1693,24 @@
           "gauge_id": "09260050"
         },
         {
+          "reach": "white_river_upper",
+          "name": "White River - Flat Tops past Meeker to Rangely Basin",
+          "gauge_id": "09304500"
+        },
+        {
           "reach": "white_river",
           "name": "White River - Rangely past Watson to Green River Confluence",
           "gauge_id": "09306500"
+        },
+        {
+          "reach": "virgin_river_upper",
+          "name": "Virgin River - Zion Headwaters past Virgin, UT to St. George",
+          "gauge_id": "09406000"
+        },
+        {
+          "reach": "virgin_river",
+          "name": "Virgin River - Virgin Gorge past Littlefield to Muddy Confluence",
+          "gauge_id": "09415000"
         },
         {
           "reach": "virgin_overton_arm",
@@ -1528,9 +1723,19 @@
           "gauge_id": null
         },
         {
+          "reach": "roaring_fork_river",
+          "name": "Roaring Fork River - Basalt to Glenwood Springs",
+          "gauge_id": "09085000"
+        },
+        {
           "reach": "fryingpan_headwaters",
           "name": "Fryingpan River - Headwaters to Ruedi Dam",
           "gauge_id": null
+        },
+        {
+          "reach": "fryingpan_river",
+          "name": "Fryingpan River - Ruedi Dam to Basalt (Gold Medal Tailwater)",
+          "gauge_id": "09080400"
         },
         {
           "reach": "williams_fork_above_dam",
@@ -1548,9 +1753,19 @@
           "gauge_id": null
         },
         {
+          "reach": "muddy_creek_co",
+          "name": "Muddy Creek - Wolford Mountain Dam to Colorado River (Kremmling)",
+          "gauge_id": "09041400"
+        },
+        {
           "reach": "uncompahgre_above_ridgway",
           "name": "Uncompahgre River - San Juan Headwaters to Ridgway Dam",
           "gauge_id": null
+        },
+        {
+          "reach": "uncompahgre_river",
+          "name": "Uncompahgre River - Ridgway Dam to Delta (Gunnison Confluence)",
+          "gauge_id": "09149500"
         },
         {
           "reach": "bill_williams_above_alamo",
@@ -1558,9 +1773,19 @@
           "gauge_id": null
         },
         {
+          "reach": "bill_williams_river",
+          "name": "Bill Williams River - Alamo Dam to Lake Havasu",
+          "gauge_id": "09426000"
+        },
+        {
           "reach": "duchesne_above_strawberry",
           "name": "Duchesne River - Uinta Mountains to Strawberry Confluence",
           "gauge_id": null
+        },
+        {
+          "reach": "duchesne_river",
+          "name": "Duchesne River - Strawberry Confluence past Randlett to Green River (Ouray)",
+          "gauge_id": "09302000"
         },
         {
           "reach": "price_river",
@@ -1573,14 +1798,59 @@
           "gauge_id": "09260000"
         },
         {
+          "reach": "san_rafael_river",
+          "name": "San Rafael River - San Rafael Swell to Green River",
+          "gauge_id": "09328500"
+        },
+        {
           "reach": "dirty_devil_river",
           "name": "Dirty Devil River - Fremont/Muddy Creek to Lake Powell",
           "gauge_id": "09333500"
         },
         {
+          "reach": "escalante_river",
+          "name": "Escalante River - Grand Staircase to Lake Powell",
+          "gauge_id": "09337500"
+        },
+        {
+          "reach": "animas_river",
+          "name": "Animas River - Silverton & Durango to San Juan Confluence (Farmington)",
+          "gauge_id": "09364500"
+        },
+        {
+          "reach": "paria_river",
+          "name": "Paria River - Bryce Canyon to Lees Ferry",
+          "gauge_id": "09382000"
+        },
+        {
+          "reach": "muddy_river",
+          "name": "Muddy River - Moapa Valley to Lake Mead",
+          "gauge_id": "09419000"
+        },
+        {
+          "reach": "kanab_creek",
+          "name": "Kanab Creek - Kanab Plateau to Grand Canyon",
+          "gauge_id": "09403850"
+        },
+        {
+          "reach": "havasu_creek",
+          "name": "Havasu Creek - Supai to Grand Canyon",
+          "gauge_id": "09404115"
+        },
+        {
+          "reach": "san_pedro_river",
+          "name": "San Pedro River - Sierra Vista to Gila Confluence (Winkelman)",
+          "gauge_id": "09471000"
+        },
+        {
           "reach": "eagle_above_homestake",
           "name": "Eagle River - Tennessee Pass Headwaters to Homestake Confluence",
           "gauge_id": null
+        },
+        {
+          "reach": "eagle_river",
+          "name": "Eagle River - Homestake Confluence past Vail & Gypsum to Colorado River (Dotsero)",
+          "gauge_id": "09070000"
         },
         {
           "reach": "homestake_creek_below_dam",
@@ -1591,6 +1861,11 @@
           "reach": "strawberry_above_soldier_creek",
           "name": "Strawberry River - Headwaters & Strawberry Reservoir to Soldier Creek Dam",
           "gauge_id": null
+        },
+        {
+          "reach": "strawberry_pinnacles",
+          "name": "Strawberry River - Soldier Creek Dam past Pinnacles (Fruitland)",
+          "gauge_id": "09285900"
         },
         {
           "reach": "strawberry_near_duchesne",
@@ -1630,7 +1905,7 @@
         "name": "Colorado River near Granby (Windy Gap)",
         "gauge_id": "09034250",
         "flow_cfs": null,
-        "median_50yr_cfs": 81.0,
+        "median_50yr_cfs": 80.0,
         "hist_ratio": null,
         "hist_status": "NORMAL",
         "timestamp": null,
@@ -1645,7 +1920,7 @@
         "name": "Colorado River Granby to Kremmling",
         "gauge_id": "09034250",
         "flow_cfs": null,
-        "median_50yr_cfs": 81.0,
+        "median_50yr_cfs": 80.0,
         "hist_ratio": null,
         "hist_status": "NORMAL",
         "timestamp": null,
@@ -1675,7 +1950,7 @@
         "name": "Colorado River near Dotsero (Shoshone Call)",
         "gauge_id": "09070500",
         "flow_cfs": null,
-        "median_50yr_cfs": 910.0,
+        "median_50yr_cfs": 914.0,
         "hist_ratio": null,
         "hist_status": "NORMAL",
         "timestamp": null,
@@ -1689,13 +1964,13 @@
         "reach": "glenwood_cameo",
         "name": "Colorado River near Cameo, CO",
         "gauge_id": "09095500",
-        "flow_cfs": 1160.0,
-        "median_50yr_cfs": 1630.0,
-        "hist_ratio": 0.7116564417177914,
+        "flow_cfs": null,
+        "median_50yr_cfs": 1640.0,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T06:30:00.000-07:00",
-        "age_hours": 0.7,
-        "data_status": "live",
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
         "delta_cfs": null,
         "delta_pct": null,
         "mass_balance": "HEADWATERS"
@@ -1704,111 +1979,66 @@
         "reach": "colorado_stateline_cisco",
         "name": "Colorado River near CO-UT Stateline",
         "gauge_id": "09163500",
-        "flow_cfs": 1980.0,
-        "median_50yr_cfs": 3370.0,
-        "hist_ratio": 0.5875370919881305,
+        "flow_cfs": null,
+        "median_50yr_cfs": 3380.0,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T05:45:00.000-07:00",
-        "age_hours": 1.4,
-        "data_status": "live",
-        "delta_cfs": 820.0,
-        "delta_pct": 70.6896551724138,
-        "mass_balance": "VERIFIED_CONFLUENCE (Gunnison River near Grand Junction, CO)"
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       },
       {
         "reach": "grand_valley_cisco",
         "name": "Colorado River near Cisco, UT",
         "gauge_id": "09180500",
-        "flow_cfs": 2030.0,
+        "flow_cfs": null,
         "median_50yr_cfs": 3150.0,
-        "hist_ratio": 0.6444444444444445,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T06:00:00.000-07:00",
-        "age_hours": 1.2,
-        "data_status": "live",
-        "delta_cfs": 50.0,
-        "delta_pct": 2.525252525252525,
-        "mass_balance": "PASS"
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       },
       {
         "reach": "lees_ferry",
         "name": "Colorado River at Lees Ferry, AZ",
         "gauge_id": "09380000",
-        "flow_cfs": 5310.0,
-        "median_50yr_cfs": 9930.0,
-        "hist_ratio": 0.5347432024169184,
+        "flow_cfs": null,
+        "median_50yr_cfs": 9750.0,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T06:00:00.000-07:00",
-        "age_hours": 1.2,
-        "data_status": "live",
-        "delta_cfs": 3280.0,
-        "delta_pct": 161.57635467980296,
-        "mass_balance": "VERIFIED_DAM_RELEASE (Glen Canyon Dam)"
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       },
       {
         "reach": "marble_canyon",
         "name": "Colorado River through Marble Canyon",
         "gauge_id": "09380000",
-        "flow_cfs": 5310.0,
-        "median_50yr_cfs": 9930.0,
-        "hist_ratio": 0.5347432024169184,
+        "flow_cfs": null,
+        "median_50yr_cfs": 9750.0,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T06:00:00.000-07:00",
-        "age_hours": 1.2,
-        "data_status": "live",
-        "delta_cfs": 0.0,
-        "delta_pct": 0.0,
-        "mass_balance": "PASS"
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       },
       {
         "reach": "grand_canyon_upper",
         "name": "Colorado River at Phantom Ranch",
         "gauge_id": "09402500",
-        "flow_cfs": 6280.0,
-        "median_50yr_cfs": 10400.0,
-        "hist_ratio": 0.6038461538461538,
-        "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T06:15:00.000-07:00",
-        "age_hours": 0.9,
-        "data_status": "live",
-        "delta_cfs": 970.0,
-        "delta_pct": 18.267419962335214,
-        "mass_balance": "PASS"
-      },
-      {
-        "reach": "grand_canyon",
-        "name": "Colorado River through Grand Canyon",
-        "gauge_id": "09402500",
-        "flow_cfs": 6280.0,
-        "median_50yr_cfs": 10400.0,
-        "hist_ratio": 0.6038461538461538,
-        "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T06:15:00.000-07:00",
-        "age_hours": 0.9,
-        "data_status": "live",
-        "delta_cfs": 0.0,
-        "delta_pct": 0.0,
-        "mass_balance": "PASS"
-      },
-      {
-        "reach": "grand_canyon_lower",
-        "name": "Colorado River above Diamond Creek",
-        "gauge_id": "09404200",
-        "flow_cfs": 7380.0,
-        "median_50yr_cfs": 13800.0,
-        "hist_ratio": 0.5347826086956522,
-        "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T06:30:00.000-07:00",
-        "age_hours": 0.7,
-        "data_status": "live",
-        "delta_cfs": 1100.0,
-        "delta_pct": 17.51592356687898,
-        "mass_balance": "PASS"
-      },
-      {
-        "reach": "lower_basin_hoover_davis",
-        "name": "Colorado River below Hoover Dam",
-        "gauge_id": "USBR-HOOVER",
         "flow_cfs": null,
         "median_50yr_cfs": 10500.0,
         "hist_ratio": null,
@@ -1818,29 +2048,104 @@
         "data_status": "unknown",
         "delta_cfs": null,
         "delta_pct": null,
-        "mass_balance": "PASS"
+        "mass_balance": "HEADWATERS"
+      },
+      {
+        "reach": "grand_canyon",
+        "name": "Colorado River through Grand Canyon",
+        "gauge_id": "09402500",
+        "flow_cfs": null,
+        "median_50yr_cfs": 10500.0,
+        "hist_ratio": null,
+        "hist_status": "NORMAL",
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
+      },
+      {
+        "reach": "grand_canyon_lower",
+        "name": "Colorado River above Diamond Creek",
+        "gauge_id": "09404200",
+        "flow_cfs": null,
+        "median_50yr_cfs": 13700.0,
+        "hist_ratio": null,
+        "hist_status": "NORMAL",
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
+      },
+      {
+        "reach": "lower_basin_hoover_davis",
+        "name": "Colorado River below Hoover Dam",
+        "gauge_id": "USBR-HOOVER",
+        "flow_cfs": 1694.0,
+        "median_50yr_cfs": 10500.0,
+        "hist_ratio": 0.16133333333333333,
+        "hist_status": "NORMAL",
+        "timestamp": "2026-12-21T16:00:00-07:00",
+        "age_hours": 1.0,
+        "data_status": "live",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       },
       {
         "reach": "lower_basin_davis_parker",
         "name": "Colorado River below Davis Dam",
         "gauge_id": "USBR-DAVIS",
-        "flow_cfs": null,
+        "flow_cfs": 4356.0,
         "median_50yr_cfs": 5200.0,
-        "hist_ratio": null,
+        "hist_ratio": 0.8376923076923077,
         "hist_status": "NORMAL",
-        "timestamp": null,
-        "age_hours": 0.0,
-        "data_status": "unknown",
-        "delta_cfs": null,
-        "delta_pct": null,
-        "mass_balance": "HEADWATERS"
+        "timestamp": "2026-12-21T16:00:00-07:00",
+        "age_hours": 1.0,
+        "data_status": "live",
+        "delta_cfs": 2662.0,
+        "delta_pct": 157.14285714285714,
+        "mass_balance": "VERIFIED_DAM_RELEASE (Davis Dam)"
       },
       {
         "reach": "lower_basin_parker_paloverde",
         "name": "Colorado River below Parker Dam",
         "gauge_id": "USBR-PARKER",
-        "flow_cfs": null,
+        "flow_cfs": 1948.0,
         "median_50yr_cfs": 8800.0,
+        "hist_ratio": 0.22136363636363637,
+        "hist_status": "NORMAL",
+        "timestamp": "2026-12-21T16:00:00-07:00",
+        "age_hours": 1.0,
+        "data_status": "live",
+        "delta_cfs": -2408.0,
+        "delta_pct": -55.28007346189165,
+        "mass_balance": "VERIFIED_DAM_IMPOUNDMENT (Parker Dam)"
+      },
+      {
+        "reach": "lower_basin_paloverde_imperial",
+        "name": "Colorado River below Palo Verde Dam",
+        "gauge_id": "09429100",
+        "flow_cfs": null,
+        "median_50yr_cfs": 3360.0,
+        "hist_ratio": null,
+        "hist_status": "NORMAL",
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "PASS"
+      },
+      {
+        "reach": "lower_basin_imperial_tailrace",
+        "name": "Colorado River below Imperial Dam",
+        "gauge_id": "09429500",
+        "flow_cfs": null,
+        "median_50yr_cfs": 356.0,
         "hist_ratio": null,
         "hist_status": "NORMAL",
         "timestamp": null,
@@ -1851,76 +2156,46 @@
         "mass_balance": "HEADWATERS"
       },
       {
-        "reach": "lower_basin_paloverde_imperial",
-        "name": "Colorado River below Palo Verde Dam",
-        "gauge_id": "09429100",
-        "flow_cfs": 3410.0,
-        "median_50yr_cfs": 4080.0,
-        "hist_ratio": 0.8357843137254902,
-        "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T06:30:00.000-07:00",
-        "age_hours": 0.7,
-        "data_status": "live",
-        "delta_cfs": null,
-        "delta_pct": null,
-        "mass_balance": "HEADWATERS"
-      },
-      {
-        "reach": "lower_basin_imperial_tailrace",
-        "name": "Colorado River below Imperial Dam",
-        "gauge_id": "09429500",
-        "flow_cfs": 257.0,
-        "median_50yr_cfs": 317.0,
-        "hist_ratio": 0.8107255520504731,
-        "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T05:45:00.000-07:00",
-        "age_hours": 1.4,
-        "data_status": "live",
-        "delta_cfs": -3153.0,
-        "delta_pct": -92.4633431085044,
-        "mass_balance": "VERIFIED_DAM_IMPOUNDMENT (Imperial Dam)"
-      },
-      {
         "reach": "lower_basin_taper",
         "name": "Colorado River below Imperial to Mexico",
         "gauge_id": "09429500",
-        "flow_cfs": 257.0,
-        "median_50yr_cfs": 317.0,
-        "hist_ratio": 0.8107255520504731,
+        "flow_cfs": null,
+        "median_50yr_cfs": 356.0,
+        "hist_ratio": null,
         "hist_status": "NORMAL",
-        "timestamp": "2026-12-21T05:45:00.000-07:00",
-        "age_hours": 1.4,
-        "data_status": "live",
-        "delta_cfs": 0.0,
-        "delta_pct": 0.0,
-        "mass_balance": "PASS"
+        "timestamp": null,
+        "age_hours": 0.0,
+        "data_status": "unknown",
+        "delta_cfs": null,
+        "delta_pct": null,
+        "mass_balance": "HEADWATERS"
       }
     ],
     "cross_checks": {
       "hoover_dam": {
         "source": "USBR Lower Colorado Hourly Operations",
-        "release_cfs": null,
+        "release_cfs": 1694.0,
         "usgs_09421500_status": "discontinued_or_non_reporting",
-        "validation": "FAIL"
+        "validation": "PASS"
       },
       "davis_dam": {
         "source": "USBR Lower Colorado Hourly Operations",
-        "release_cfs": null,
+        "release_cfs": 4356.0,
         "usgs_09423000_status": "discontinued_oct_2022",
-        "validation": "FAIL"
+        "validation": "PASS"
       },
       "parker_dam": {
         "source": "USBR Lower Colorado Hourly Operations",
-        "release_cfs": null,
-        "upstream_davis_cfs": null,
+        "release_cfs": 1948.0,
+        "upstream_davis_cfs": 4356.0,
         "havasu_diversions_cfs": 2070.0,
-        "net_havasu_inflow_cfs": null,
-        "validation": "FAIL"
+        "net_havasu_inflow_cfs": 2286.0,
+        "validation": "PASS"
       },
       "imperial_dam": {
-        "upstream_paloverde_09429100_cfs": 3410.0,
-        "aac_diversion_09527700_cfs": 1940.0,
-        "tailrace_09429500_cfs": 257.0,
+        "upstream_paloverde_09429100_cfs": 0.0,
+        "aac_diversion_09527700_cfs": 0.0,
+        "tailrace_09429500_cfs": 0.0,
         "continuity_check": "PASS"
       },
       "morelos_dam": {
