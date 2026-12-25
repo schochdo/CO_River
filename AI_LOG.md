@@ -3,7 +3,7 @@
 ## Project: Colorado River Basin Hydrologic Pipeline & Dashboard
 
 <!-- AUTO-SUMMARY-START -->
-This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **19 Antigravity IDE Sessions (Sep 27 – Dec 13, `1,057` total archived turns; `145.21M` input / `16.19M` output / `3374.22M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
+This document records all AI pair-programming sessions for **DAT1001: Introduction to Data Science** (Colorado Mountain College), covering **Pre-Development Prototyping (`Sep 22, 2026`)** and all **20 Antigravity IDE Sessions (Sep 27 – Dec 24, `1,072` total archived turns; `148.26M` input / `16.32M` output / `3405.13M` cache-read tokens verified from `transcript.jsonl`)**. Verbatim prompts, model badges, screenshots, and full AI responses are browsable in [`web/ai_complete_prompt_archive.html`](web/ai_complete_prompt_archive.html).
 <!-- AUTO-SUMMARY-END -->
 
 ---
@@ -22,7 +22,7 @@ flowchart LR
 ---
 
 <!-- AUTO-INDEX-START -->
-## 2. Master Session Index (Sessions 1–19 + Pre-Development Prototyping)
+## 2. Master Session Index (Sessions 1–20 + Pre-Development Prototyping)
 
 | Session | Date Span (MT) | Turns | Input / Output / Cache Tokens | Primary Models | Focus |
 | :--- | :--- | ---: | ---: | :--- | :--- |
@@ -45,8 +45,9 @@ flowchart LR
 | **Session 16** (`9a49a947`) | `Dec 04–07` | 41 | `2.14M` / `174.0k` / `40.31M` | Gemini 4 Neon (Low) (`16`), Gemini 4 Hydrogen (Low) (`15`), Claude Sonnet 5.5 (Low) (`7`) | Link Lock, 4-Rule HCU Reach/Gage Audit & Flow Replay Hydrograph |
 | **Session 17** (`b5dd3455`) | `Dec 07` | 8 | `91.2k` / `5.1k` / `683.7k` | Gemini 4 Hydrogen (Low) (`8`) | Development Session |
 | **Session 18** (`53eb1ef6`) | `Dec 08` | 12 | `2.82M` / `159.2k` / `29.78M` | Gemini 4 Neon (Medium) (`8`), Gemini 4 Neon (High) (`4`) | Development Session |
-| **Session 19** (`3ad2a5ac`) | `Dec 08–13` | 5 | `844.3k` / `43.6k` / `4.80M` | Gemini 4 Neon (High) (`2`), Gemini 4 Hydrogen (Medium) (`2`), Claude Sonnet 5.5 (Low) (`1`) | Development Session |
-| **Total** | **`Sep 27 – Dec 13`** | **1,057** | **`145.21M` / `16.19M` / `3374.22M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
+| **Session 19** (`3ad2a5ac`) | `Dec 08–14` | 11 | `3.21M` / `118.3k` / `26.63M` | Gemini 4 Neon (Medium) (`4`), Gemini 4 Neon (High) (`3`), Gemini 4 Hydrogen (Medium) (`3`) | Development Session |
+| **Session 20** (`bb3c4f98`) | `Dec 21–24` | 9 | `676.7k` / `56.8k` / `9.08M` | Gemini Helium (Medium) (`5`), Gemini 4 Neon (Medium) (`4`) | Development Session |
+| **Total** | **`Sep 27 – Dec 24`** | **1,072** | **`148.26M` / `16.32M` / `3405.13M`** | — | **Auto-synced from `transcript.jsonl` on every commit** |
 <!-- AUTO-INDEX-END -->
 
 ---
@@ -58,6 +59,8 @@ flowchart LR
 
 | Date & Sprint Window | Model Used | Task / Prompt Scope | Outcome, Commits & Human Verification |
 | :--- | :--- | :--- | :--- |
+| **2026-12-24**<br>`21:12 – 21:16 MST` | Gemini 4 Neon (Medium) | Fix AI prompt archive iPad crash via lazy session JSON chunks (`scripts/compile_full_ai_transcript.py`, `web/ai_complete_prompt_archive.html`, `web/data/ai_archive/`, `.rgignore`) | Diagnosed `web/ai_complete_prompt_archive.html` (`8.20 MB`, `1,057` cards, `108,562` HTML tags rendered simultaneously, `0` base64 images) hitting iPadOS Safari WebKit RAM limits. Refactored `compile_full_ai_transcript.py` to emit a `48 KB` HTML shell + `21` lazy per-session JSON chunks under `web/data/ai_archive/` (`index.json` `48 KB`), rendering `40` turns per batch with on-demand session loading, `Load More Turns`, `content-visibility: auto`, and debounced search/filter/cross-turn jump. Verified inline JS via `node --check` and full `npm test` (`9 pages × 2 viewports`). |
+| **2026-12-24**<br>`20:39 – 21:15 MST` | Gemini 4 Neon (Medium) | Fix USGS `-999999` winter/ice gage mismatch & stale status drift (`providers.py`, `export_sqlite_to_json.py`, `data_smoke_test.py`, `web/js/{usgsClient,liveTelemetry,metricsAndPopups,mapLayers,sidebarTray,telemetry}.js`) | Audited live USGS NWIS IV vs. `latest_metrics.json` and found 22/78 gages reporting `-999999` (`19` `Ice`, `2` `Bkw`, `1` `Ssn`) that were silently dropped by `providers.py` and skipped by `usgsClient.js`, leaving weeks-old pre-freeze flows labeled `live` in SQLite and browser UI. Updated backend and browser clients to emit qualifier-aware `flow_cfs: null` records (`ice`/`backwater`/`seasonal`/`equipment`/`offline`), added export-time `age_hours`/`data_status` recomputation in `export_sqlite_to_json.py` and retries on `fetch_usbr_hourly_operations()`, and updated all popups, badges, tooltips, tray, and `telemetry.js` (also adding `HOMTUNCO`/`TWITUNCO`) to render exact USGS conditions instead of `0 cfs` or stale values. Verified via `fetch_water_data.py --quiet` (`87` records ingested; `54` live, `4` daily, `19` ice, `2` backwater, `1` seasonal; `0` stale `live` rows; `0` condition rows with non-null flow) and `npm test` (`9 pages × 2 viewports` passed). |
 | **2026-12-24**<br>`20:31 – 20:37 MST` | Gemini Helium (Medium) | Remove iOS Add to Home Screen status-bar gradient blur (`web/index.html`, `web/map.html`) | Confirmed zero gradient/blur CSS on menu bars (`#sidebar-brand-header` `#f7f4ee`, `.sidebar-academic` `#ece8df`, `#academic-top-header` `#f5f2eb`); removed `viewport-fit=cover`, added `theme-color` `#f7f4ee` + `apple-mobile-web-app-status-bar-style="default"` + standalone meta tags on `web/index.html` and `web/map.html`, and set `html` background `#f7f4ee`. Verified with `npm test` (`9 pages × 2 viewports`). Physical iOS Add to Home Screen re-pin check pending by user. |
 | **2026-12-21**<br>`21:28 – 21:32 MST` | Gemini Helium (Medium) | Fix flaky weekly live link audit (`scripts/audit_links.py`, `scripts/check_link_lock.py`) | Reproduced failures in both `.github/workflows/ci.yml` `weekly-link-audit` steps: 5 `www.usbr.gov` timeouts in `audit_links.py` and 1 `www.usbr.gov` timeout (`917/dashboard.html#storage/`) in `check_link_lock.py --live`. Verified all 5 `audit_links.py` URLs returned HTTP `200` individually (`LFnatFlow1906-2024.2024.9.12.xlsx` timed out once and reset once before returning `200` in `0.61s`). Added bounded retry/backoff (`3` attempts, `2s`/`4s`, retrying only network errors and HTTP `429/502/503/504`), lowered `audit_links.py` concurrency (`12 → 6`), and raised timeout (`15s → 20s`). Re-ran both live: `audit_links.py` passed (`97/97`) and `check_link_lock.py --live` passed (`20/20`). |
 | **2026-12-14**<br>`02:11 – 02:20 MST` | Gemini 4 Neon (Medium) | Phase 2 deduplication & USGS API migration prep (`river_network.json` removal, `usgs_client.py`, `usgsClient.js`, `telemetry.js` extraction) | Removed duplicate `2.20 MB` `web/data/river_network.json` and consolidated callers onto `river_network.geojson`; created single-source Python adapter `src/water_data/usgs_client.py` (with `USGS_API_KEY` support) wired into `providers.py`, `fetch_replay_7d.py`, `fetch_replay_30d.py`, and `fetch_historical_portal_data.py`; deduplicated `fetch_historical_normals.py` against `stations_config.py`; created shared browser `web/js/usgsClient.js` and extracted `web/telemetry.html`'s inline script into `web/js/telemetry.js` (`1,341 → 373` lines). Verified via `py_compile`, `node --check`, `.venv/bin/python3 src/audit_river_network.py`, `npm test` (`9 pages × 2 viewports`), and live `fetch_usgs_iv`/`fetch_usgs_dv` smoke check on `#09380000`. |

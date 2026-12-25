@@ -785,7 +785,13 @@ def main():
             {ai_section}
         </article>
         """
-        dialogue_html.append(card)
+        dialogue_html.append({
+            'idx': idx,
+            'cid': cid,
+            'model': model_family,
+            'argon': 1 if item.get('argon_source') else 0,
+            'html': card.strip(),
+        })
 
     # Mockups & Gemini Sessions HTML
     mockup_gallery_html = ""
@@ -1158,6 +1164,57 @@ def main():
 
         /* Dialogue List */
         .dialogue-stream {{
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }}
+
+        .audit-card {{
+            content-visibility: auto;
+            contain-intrinsic-size: 0 380px;
+        }}
+
+        .archive-status-bar {{
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.6rem 0.9rem;
+            margin-bottom: 1rem;
+            background: #faf8f4;
+            border: 1px solid var(--hairline);
+            border-radius: 2px;
+            font-size: 0.8rem;
+            color: var(--ink-muted);
+        }}
+
+        .load-more-wrap {{
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin: 1.5rem 0 0.5rem;
+        }}
+
+        .load-more-btn {{
+            padding: 0.55rem 1.25rem;
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: var(--ink-heading);
+            background: #ffffff;
+            border: 1px solid #8c8476;
+            border-radius: 2px;
+            cursor: pointer;
+        }}
+
+        .load-more-btn:hover {{
+            background: var(--surface-header);
+        }}
+
+        .load-more-btn:disabled {{
+            opacity: 0.5;
+            cursor: default;
+        }}
             display: flex;
             flex-direction: column;
             gap: 1.25rem;
@@ -1640,12 +1697,27 @@ def main():
 
     {mockup_gallery_html}
 
-    <section class="dialogue-stream" id="dialogueStream">
-        {''.join(dialogue_html)}
-    </section>
+    <div class="archive-status-bar" id="archiveStatusBar">
+        <span id="archiveStatusText">Loading archive index&hellip;</span>
+    </div>
+
+    <section class="dialogue-stream" id="dialogueStream"></section>
+
+    <div class="load-more-wrap" id="loadMoreWrap" style="display:none;">
+        <button type="button" class="load-more-btn" id="loadMoreBtn" onclick="loadMoreCards()">Load More Turns</button>
+    </div>
 </main>
 
 <script>
+    const PAGE_SIZE = 40;
+    let archiveIndex = null;
+    const sessionCache = new Map();
+    const sessionPromises = new Map();
+    let visibleLimit = PAGE_SIZE;
+    let currentMatches = [];
+    let searchDebounceTimer = null;
+    let activeRenderToken = 0;
+
     function toggleResponse(idx) {{
         const body = document.getElementById('ai-response-body-' + idx);
         const icon = document.getElementById('ai-toggle-icon-' + idx);
@@ -1674,71 +1746,201 @@ def main():
         }});
     }}
 
-    function applySortOrder() {{
-        const stream = document.getElementById('dialogueStream');
-        const orderEl = document.getElementById('sortOrder');
-        if (!stream || !orderEl) return;
-        const order = orderEl.value;
-        const cards = Array.from(stream.querySelectorAll('.audit-card'));
-        cards.sort((a, b) => {{
-            const aGem = a.getAttribute('data-cid') === 'gemini-web-sessions';
-            const bGem = b.getAttribute('data-cid') === 'gemini-web-sessions';
-            const aIdx = parseInt(a.getAttribute('data-idx') || '0', 10);
-            const bIdx = parseInt(b.getAttribute('data-idx') || '0', 10);
-            if (order === 'ASC') {{
-                return aIdx - bIdx;
-            }}
-            // DESC: Dated Antigravity sessions newest-first, followed by Gemini Web PDF turns
-            if (aGem !== bGem) return aGem ? 1 : -1;
-            if (aGem && bGem) return aIdx - bIdx;
-            return bIdx - aIdx;
-        }});
-        cards.forEach(c => stream.appendChild(c));
+    async function loadSessionChunk(cid) {{
+        if (sessionCache.has(cid)) return sessionCache.get(cid);
+        if (sessionPromises.has(cid)) return sessionPromises.get(cid);
+        const meta = archiveIndex?.sessions?.find(s => s.cid === cid);
+        if (!meta) return [];
+        const p = fetch(meta.file)
+            .then(r => {{
+                if (!r.ok) throw new Error('HTTP ' + r.status);
+                return r.json();
+            }})
+            .then(items => {{
+                sessionCache.set(cid, items);
+                sessionPromises.delete(cid);
+                return items;
+            }})
+            .catch(err => {{
+                sessionPromises.delete(cid);
+                console.warn('Failed to load session chunk:', cid, err);
+                return [];
+            }});
+        sessionPromises.set(cid, p);
+        return p;
     }}
 
-    document.addEventListener('DOMContentLoaded', () => {{
-        applySortOrder();
-    }});
+    function getOrderedSessionIds(order) {{
+        if (!archiveIndex) return [];
+        const dated = archiveIndex.sessions.filter(s => s.cid !== 'gemini-web-sessions').map(s => s.cid);
+        const hasGem = archiveIndex.sessions.some(s => s.cid === 'gemini-web-sessions');
+        if (order === 'ASC') {{
+            return hasGem ? [...dated, 'gemini-web-sessions'] : dated;
+        }}
+        const desc = [...dated].reverse();
+        return hasGem ? [...desc, 'gemini-web-sessions'] : desc;
+    }}
 
-    function jumpToTurn(targetIdx) {{
-        const el = document.getElementById('turn-' + targetIdx);
-        if (!el) return;
-        if (el.style.display === 'none') {{
+    function sortCards(cards, order) {{
+        return [...cards].sort((a, b) => {{
+            const aGem = a.cid === 'gemini-web-sessions';
+            const bGem = b.cid === 'gemini-web-sessions';
+            if (order === 'ASC') return a.idx - b.idx;
+            if (aGem !== bGem) return aGem ? 1 : -1;
+            if (aGem && bGem) return a.idx - b.idx;
+            return b.idx - a.idx;
+        }});
+    }}
+
+    function cardMatchesFilters(card, q, selectedSession, selectedModel) {{
+        const matchesSession = (
+            selectedSession === 'ALL' ||
+            (selectedSession === 'ARGON_TO_FLASH' ? card.argon === 1 : card.cid === selectedSession)
+        );
+        if (!matchesSession) return false;
+        if (selectedModel !== 'ALL' && card.model !== selectedModel) return false;
+        if (q) {{
+            if (card._searchText === undefined) {{
+                card._searchText = card.html.replace(/<[^>]+>/g, ' ').toLowerCase();
+            }}
+            if (!card._searchText.includes(q)) return false;
+        }}
+        return true;
+    }}
+
+    function renderVisibleSlice(totalPossible, moreSessionsUnloaded) {{
+        const stream = document.getElementById('dialogueStream');
+        const statusEl = document.getElementById('archiveStatusText');
+        const wrap = document.getElementById('loadMoreWrap');
+        const btn = document.getElementById('loadMoreBtn');
+        if (!stream) return;
+
+        const slice = currentMatches.slice(0, visibleLimit);
+        stream.innerHTML = slice.map(c => c.html).join('');
+
+        const shown = slice.length;
+        const remainingInMatches = Math.max(0, currentMatches.length - shown);
+        if (statusEl) {{
+            if (moreSessionsUnloaded) {{
+                statusEl.textContent = `Showing ${{shown.toLocaleString()}} of ${{totalPossible.toLocaleString()}} total turns (lazy-loading sessions on demand for smooth mobile/iPad performance)`;
+            }} else {{
+                statusEl.textContent = `Showing ${{shown.toLocaleString()}} of ${{currentMatches.length.toLocaleString()}} matching turns`;
+            }}
+        }}
+        if (wrap && btn) {{
+            if (remainingInMatches > 0 || moreSessionsUnloaded) {{
+                wrap.style.display = 'flex';
+                btn.disabled = false;
+                const rem = moreSessionsUnloaded ? (totalPossible - shown) : remainingInMatches;
+                btn.textContent = `Load ${{Math.min(PAGE_SIZE, rem)}} More Turns (${{rem.toLocaleString()}} remaining)`;
+            }} else {{
+                wrap.style.display = 'none';
+            }}
+        }}
+    }}
+
+    async function refreshStream(resetLimit = true) {{
+        if (!archiveIndex) return;
+        const token = ++activeRenderToken;
+        if (resetLimit) visibleLimit = PAGE_SIZE;
+
+        const q = (document.getElementById('searchInput')?.value || '').toLowerCase().trim();
+        const selectedSession = document.getElementById('sessionFilter')?.value || 'ALL';
+        const selectedModel = document.getElementById('modelFilter')?.value || 'ALL';
+        const order = document.getElementById('sortOrder')?.value || 'DESC';
+        const statusEl = document.getElementById('archiveStatusText');
+
+        const isUnfilteredAll = (selectedSession === 'ALL' && selectedModel === 'ALL' && !q);
+
+        if (selectedSession !== 'ALL' && selectedSession !== 'ARGON_TO_FLASH') {{
+            if (statusEl) statusEl.textContent = 'Loading session…';
+            const chunk = await loadSessionChunk(selectedSession);
+            if (token !== activeRenderToken) return;
+            const filtered = chunk.filter(c => cardMatchesFilters(c, q, selectedSession, selectedModel));
+            currentMatches = sortCards(filtered, order);
+            renderVisibleSlice(currentMatches.length, false);
+            return;
+        }}
+
+        const orderedCids = getOrderedSessionIds(order);
+        const collected = [];
+        let unloadedRemain = false;
+
+        if (isUnfilteredAll) {{
+            for (const cid of orderedCids) {{
+                if (collected.length >= visibleLimit) {{
+                    unloadedRemain = true;
+                    break;
+                }}
+                const chunk = await loadSessionChunk(cid);
+                if (token !== activeRenderToken) return;
+                collected.push(...sortCards(chunk, order));
+            }}
+            currentMatches = collected;
+            renderVisibleSlice(archiveIndex.total_turns, unloadedRemain);
+            return;
+        }}
+
+        // Filtered or search across ALL sessions: load chunks progressively
+        if (statusEl) statusEl.textContent = 'Searching archived sessions…';
+        for (let i = 0; i < orderedCids.length; i++) {{
+            const chunk = await loadSessionChunk(orderedCids[i]);
+            if (token !== activeRenderToken) return;
+            for (const c of chunk) {{
+                if (cardMatchesFilters(c, q, selectedSession, selectedModel)) {{
+                    collected.push(c);
+                }}
+            }}
+        }}
+        currentMatches = sortCards(collected, order);
+        renderVisibleSlice(currentMatches.length, false);
+    }}
+
+    async function loadMoreCards() {{
+        visibleLimit += PAGE_SIZE;
+        await refreshStream(false);
+    }}
+
+    function applySortOrder() {{
+        refreshStream(true);
+    }}
+
+    function filterDialogues() {{
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => refreshStream(true), 180);
+    }}
+
+    async function jumpToTurn(targetIdx) {{
+        if (!archiveIndex) return;
+        const targetCid = archiveIndex.turn_to_session?.[String(targetIdx)];
+        if (targetCid) {{
             const sf = document.getElementById('sessionFilter');
             const mf = document.getElementById('modelFilter');
             const si = document.getElementById('searchInput');
-            if (sf) sf.value = 'ALL';
+            if (sf) sf.value = targetCid;
             if (mf) mf.value = 'ALL';
             if (si) si.value = '';
-            filterDialogues();
+            visibleLimit = 5000;
+            await refreshStream(false);
         }}
+        const el = document.getElementById('turn-' + targetIdx);
+        if (!el) return;
         el.scrollIntoView({{ behavior: 'smooth', block: 'center' }});
         el.classList.add('jump-highlight');
         setTimeout(() => el.classList.remove('jump-highlight'), 2200);
     }}
 
-    function filterDialogues() {{
-        const q = document.getElementById('searchInput').value.toLowerCase().trim();
-        const selectedSession = document.getElementById('sessionFilter').value;
-        const selectedModel = document.getElementById('modelFilter') ? document.getElementById('modelFilter').value : 'ALL';
-        const cards = document.querySelectorAll('.audit-card');
-
-        cards.forEach(card => {{
-            const cid = card.getAttribute('data-cid');
-            const modelFam = card.getAttribute('data-model');
-            const text = card.textContent.toLowerCase();
-            
-            const matchesSession = (selectedSession === 'ALL' || (selectedSession === 'ARGON_TO_FLASH' ? card.getAttribute('data-argon') === '1' : cid === selectedSession));
-            const matchesModel = (selectedModel === 'ALL' || modelFam === selectedModel);
-            const matchesQuery = (!q || text.includes(q));
-
-            if (matchesSession && matchesModel && matchesQuery) {{
-                card.style.display = 'block';
-            }} else {{
-                card.style.display = 'none';
-            }}
-        }});
-    }}
+    document.addEventListener('DOMContentLoaded', async () => {{
+        const statusEl = document.getElementById('archiveStatusText');
+        try {{
+            const res = await fetch('data/ai_archive/index.json');
+            if (!res.ok) throw new Error('HTTP ' + res.status);
+            archiveIndex = await res.json();
+            await refreshStream(true);
+        }} catch (err) {{
+            if (statusEl) statusEl.textContent = 'Failed to load archive index: ' + err.message;
+        }}
+    }});
 </script>
 
 <footer class="audit-footer">
@@ -1752,12 +1954,50 @@ def main():
 </html>
 """
 
+    archive_dir = os.path.join(web_dir, 'data', 'ai_archive')
+    os.makedirs(archive_dir, exist_ok=True)
+    # Remove any stale session chunks before writing fresh ones
+    for old_f in glob.glob(os.path.join(archive_dir, '*.json')):
+        os.remove(old_f)
+
+    by_session = {}
+    turn_to_session = {}
+    for card_obj in dialogue_html:
+        cid = card_obj['cid']
+        by_session.setdefault(cid, []).append(card_obj)
+        turn_to_session[str(card_obj['idx'])] = cid
+
+    sessions_manifest = []
+    ordered_cids = list(CO_SESSIONS) + (['gemini-web-sessions'] if 'gemini-web-sessions' in by_session else [])
+    for cid in ordered_cids:
+        items = by_session.get(cid, [])
+        if not items:
+            continue
+        safe_cid = re.sub(r'[^a-zA-Z0-9_-]', '_', cid)
+        chunk_rel = f'data/ai_archive/{safe_cid}.json'
+        chunk_abs = os.path.join(web_dir, chunk_rel)
+        with open(chunk_abs, 'w', encoding='utf-8') as cf:
+            json.dump(items, cf, ensure_ascii=False, separators=(',', ':'))
+        sessions_manifest.append({
+            'cid': cid,
+            'count': len(items),
+            'file': chunk_rel,
+        })
+
+    index_path = os.path.join(archive_dir, 'index.json')
+    with open(index_path, 'w', encoding='utf-8') as ixf:
+        json.dump({
+            'total_turns': total_turns,
+            'sessions': sessions_manifest,
+            'turn_to_session': turn_to_session,
+        }, ixf, ensure_ascii=False, separators=(',', ':'))
+
     out_file = os.path.join(web_dir, 'ai_complete_prompt_archive.html')
     with open(out_file, 'w', encoding='utf-8') as f:
         f.write(html_content)
 
-    print(f"\nSuccessfully compiled Colorado River dialogue archive to: {out_file}")
-    print(f"File size: {os.path.getsize(out_file):,} bytes")
+    print(f"\nSuccessfully compiled Colorado River dialogue archive shell to: {out_file}")
+    print(f"Shell HTML size: {os.path.getsize(out_file):,} bytes ({len(sessions_manifest)} lazy session chunks in {archive_dir})")
 
     sync_ai_log_md(root_dir, all_dialogues, session_bounds, format_date_span)
 

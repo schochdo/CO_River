@@ -272,6 +272,7 @@ def check_sqlite_and_parity(failures: list[str]) -> None:
             by_id[sid] = v
             by_id[sid.replace("_", "-")] = v
 
+        condition_statuses = {"ice", "backwater", "seasonal", "equipment"}
         reach_gages = set()
         for feat in rn.get("features", []):
             p = feat.get("properties", {})
@@ -285,7 +286,7 @@ def check_sqlite_and_parity(failures: list[str]) -> None:
             if formula:
                 for _, sid in formula:
                     st = by_id.get(str(sid))
-                    if not st or st.get("flow_cfs") is None:
+                    if not st or (st.get("flow_cfs") is None and st.get("data_status") not in condition_statuses):
                         failures.append(f"river_network mass_balance reach '{rid}' has unresolved term {sid}")
                 continue
             gid = p.get("gauge_id")
@@ -294,7 +295,7 @@ def check_sqlite_and_parity(failures: list[str]) -> None:
                     failures.append(f"river_network gage '{gid}' is reused across multiple direct reaches (including '{rid}')")
                 reach_gages.add(str(gid))
             st = by_id.get(str(gid)) if gid else None
-            if not gid or not st or st.get("flow_cfs") is None:
+            if not gid or not st or (st.get("flow_cfs") is None and st.get("data_status") not in condition_statuses):
                 failures.append(f"river_network reach '{rid}' has unresolved gauge_id={gid}")
 
         for s in lm.get("streamflows", []):

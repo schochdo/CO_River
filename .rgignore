@@ -3,6 +3,7 @@
 
 # Compiled AI transcript & staged audit media (8.6 MB + 243 files)
 web/ai_complete_prompt_archive.html
+web/data/ai_archive/
 web/audit_assets/
 
 # Exported notebook HTML (base64 PNGs) & vendored minified libs
