@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-31T13:57:11.762531+00:00",
+  "generated_at": "2026-12-31T23:12:35.704111+00:00",
   "monthly_aggregation_method": "End-of-Month (EOM)",
   "lake_mead_historical": [
     {
@@ -6036,6 +6036,10 @@
     {
       "date": "2026-06-29",
       "cfs": 8660
+    },
+    {
+      "date": "2026-06-30",
+      "cfs": 8690
     },
     {
       "date": "2026-07-01",
