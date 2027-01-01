@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-01T05:21:16.903187+00:00",
+  "generated_at": "2027-01-01T14:35:22.950900+00:00",
   "monthly_aggregation_method": "End-of-Month (EOM)",
   "lake_mead_historical": [
     {
@@ -1927,11 +1927,11 @@
         "SEP": 1037.8,
         "OCT": 1038.85,
         "NOV": 1041.35,
-        "DEC": 1042.61
+        "DEC": 1042.7
       },
       "min": 1037.8,
       "max": 1066.14,
-      "mean": 1048.75,
+      "mean": 1048.76,
       "range": 28.34
     }
   ],
@@ -10720,12 +10720,12 @@
         "SEP": 6015.22,
         "OCT": 6049.16,
         "NOV": 6075.05,
-        "DEC": 6076.6
+        "DEC": 6076.64
       },
       "min": 6013.16,
-      "max": 6076.6,
+      "max": 6076.64,
       "mean": 6038.17,
-      "range": 63.44
+      "range": 63.48
     }
   ],
   "blue_mesa_elevation_historical": [
