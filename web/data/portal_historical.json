@@ -1,5 +1,5 @@
 {
-  "generated_at": "2027-01-02T04:49:56.826164+00:00",
+  "generated_at": "2027-01-02T13:03:20.589426+00:00",
   "monthly_aggregation_method": "End-of-Month (EOM)",
   "lake_mead_historical": [
     {
@@ -1931,8 +1931,29 @@
       },
       "min": 1037.8,
       "max": 1066.14,
-      "mean": 1048.76,
+      "mean": 1049.31,
       "range": 28.34
+    },
+    {
+      "year": 2027,
+      "elevations": {
+        "JAN": 1042.84,
+        "FEB": null,
+        "MAR": null,
+        "APR": null,
+        "MAY": null,
+        "JUN": null,
+        "JUL": null,
+        "AUG": null,
+        "SEP": null,
+        "OCT": null,
+        "NOV": null,
+        "DEC": null
+      },
+      "min": 1042.84,
+      "max": 1042.84,
+      "mean": 1042.84,
+      "range": 0.0
     }
   ],
   "lake_powell_historical": [
@@ -6772,6 +6793,14 @@
     {
       "date": "2026-12-30",
       "cfs": 6830
+    },
+    {
+      "date": "2026-12-31",
+      "cfs": 6830
+    },
+    {
+      "date": "2027-01-01",
+      "cfs": 6810
     }
   ],
   "lake_powell_elevation_historical": [
@@ -10726,6 +10755,27 @@
       "max": 6076.64,
       "mean": 6038.17,
       "range": 63.48
+    },
+    {
+      "year": 2027,
+      "elevations": {
+        "JAN": 6076.66,
+        "FEB": null,
+        "MAR": null,
+        "APR": null,
+        "MAY": null,
+        "JUN": null,
+        "JUL": null,
+        "AUG": null,
+        "SEP": null,
+        "OCT": null,
+        "NOV": null,
+        "DEC": null
+      },
+      "min": 6076.66,
+      "max": 6076.66,
+      "mean": 6076.66,
+      "range": 0.0
     }
   ],
   "blue_mesa_elevation_historical": [
@@ -13576,6 +13626,18 @@
       "dillon_maf": 0.145,
       "granby_maf": 0.211,
       "total_major_storage_maf": 17.75
+    },
+    {
+      "year": 2027,
+      "as_of_date": "2027-01-01",
+      "mead_maf": 7.175,
+      "powell_maf": 0.0,
+      "flaming_gorge_maf": 0.0,
+      "navajo_maf": 1.521,
+      "blue_mesa_maf": 0.0,
+      "dillon_maf": 0.0,
+      "granby_maf": 0.209,
+      "total_major_storage_maf": 8.696
     }
   ]
 }
